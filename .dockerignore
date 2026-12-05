@@ -1,0 +1,21 @@
+# Exclude secrets, local virtualenvs, and local artifacts from Docker build context
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+staticfiles/
+backups/
+*.sql
+*.dump
+*.sqlite3
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

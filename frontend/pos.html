@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS &amp; Billing | Fresh Mart Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appShell" class="fm-app-shell" data-active-page="pos" data-page-title="POS & Billing">
+    <main id="appMainContent" class="fm-main-content">
+      <div class="row g-4 align-items-start">
+        <!-- Left / Main Section: Search, Category Buttons & Product Grid -->
+        <div class="col-lg-7 col-xl-8">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="h5 fw-bold text-white mb-0">POS &amp; Billing</h2>
+              <p class="small text-muted mb-0">Select groceries, build the customer bill, and generate a receipt.</p>
+            </div>
+            <div id="posStockFilterWrap" class="form-check form-switch mb-0">
+              <input class="form-check-input" type="checkbox" id="posInStockOnlyToggle" checked>
+              <label class="form-check-label small fw-semibold text-white" for="posInStockOnlyToggle">
+                In stock only
+              </label>
+            </div>
+            <span id="posStaffStockNote" class="badge fm-badge-neutral d-none">Live FEFO stock checked on checkout</span>
+          </div>
+
+          <!-- Search & Category Filter Buttons -->
+          <div class="fm-card mb-3">
+            <div class="p-3">
+              <search>
+                <div class="input-group mb-3">
+                  <span class="input-group-text">
+                    <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                  </span>
+                  <label for="posSearchInput" class="visually-hidden">Search products by name, SKU, or brand</label>
+                  <input
+                    id="posSearchInput"
+                    type="search"
+                    class="form-control"
+                    placeholder="Search groceries by name, SKU, or brand..."
+                  >
+                  <button id="posResetFiltersBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+                    <i data-lucide="rotate-ccw" class="fm-icon" aria-hidden="true"></i>
+                    <span class="d-none d-sm-inline">Reset</span>
+                  </button>
+                </div>
+              </search>
+
+              <div id="posCategoryButtons" class="fm-pos-category-bar" role="group" aria-label="Filter products by category"></div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between mb-2 px-1">
+            <span id="posResultsMeta" class="small fw-medium text-muted">Loading catalog...</span>
+            <span class="badge fm-badge-lime">INR Pricing</span>
+          </div>
+
+          <div id="posProductGrid" class="row g-3"></div>
+
+          <div id="posPaginationBar" class="fm-card p-3 mt-3 d-flex flex-wrap align-items-center justify-content-between gap-2 d-none">
+            <span id="posPageSummary" class="small text-muted">Page 1 of 1</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Product catalog pagination">
+              <button id="posPrevPageBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+              <button id="posNextPageBtn" type="button" class="btn btn-outline-secondary">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Section: Shopping Cart, Billing & Payment -->
+        <div class="col-lg-5 col-xl-4">
+          <div id="posCartPanel" class="fm-card fm-pos-cart-panel">
+            <div class="fm-card-header">
+              <div class="d-flex align-items-center gap-2">
+                <i data-lucide="shopping-cart" class="fm-icon text-success" aria-hidden="true"></i>
+                <h3 class="fm-card-title">Shopping Cart</h3>
+                <span id="posCartCountBadge" class="badge fm-badge-lime fm-tabular-nums">0</span>
+              </div>
+              <button id="posClearCartBtn" type="button" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1" disabled>
+                <i data-lucide="trash-2" class="fm-icon" aria-hidden="true"></i>
+                <span>Clear Cart</span>
+              </button>
+            </div>
+
+            <div class="p-3">
+              <!-- Customer Selection -->
+              <div class="mb-3">
+                <label for="posCustomerSelect" class="form-label small fw-semibold mb-1">Customer</label>
+                <select id="posCustomerSelect" class="form-select form-select-sm">
+                  <option value="">Walk-in Customer</option>
+                </select>
+              </div>
+
+              <!-- Validation Error Box -->
+              <div id="posCheckoutError" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert" aria-live="polite"></div>
+
+              <!-- Cart Items List -->
+              <div id="posCartContainer" class="fm-pos-cart-list rounded-3 p-2 mb-3"></div>
+
+              <!-- Billing & Payment Form -->
+              <form id="posCheckoutForm" novalidate>
+                <div class="row g-2 mb-2">
+                  <div class="col-6">
+                    <label for="posTaxRateInput" class="form-label small fw-semibold mb-1">Tax (%)</label>
+                    <input
+                      id="posTaxRateInput"
+                      type="number"
+                      class="form-control form-control-sm fm-tabular-nums"
+                      min="0"
+                      step="0.01"
+                      value="5.00"
+                    >
+                  </div>
+                  <div class="col-6">
+                    <label for="posDiscountInput" class="form-label small fw-semibold mb-1">Discount (₹)</label>
+                    <input
+                      id="posDiscountInput"
+                      type="number"
+                      class="form-control form-control-sm fm-tabular-nums"
+                      min="0"
+                      step="0.01"
+                      value="0.00"
+                    >
+                  </div>
+                </div>
+
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label for="posPaymentMethodSelect" class="form-label small fw-semibold mb-1">Payment Method</label>
+                    <select id="posPaymentMethodSelect" class="form-select form-select-sm">
+                      <option value="Cash" selected>Cash</option>
+                      <option value="Card">Card</option>
+                      <option value="UPI">UPI</option>
+                      <option value="Net Banking">Net Banking</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label for="posPaymentStatusSelect" class="form-label small fw-semibold mb-1">Payment Status</label>
+                    <select id="posPaymentStatusSelect" class="form-select form-select-sm">
+                      <option value="Paid" selected>Paid</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Partial">Partial</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Live Billing Summary -->
+                <div class="fm-pos-billing-summary mb-3 small">
+                  <div class="d-flex justify-content-between mb-1">
+                    <span class="text-muted">Subtotal</span>
+                    <span id="posSubtotalValue" class="fw-semibold text-white fm-tabular-nums">₹0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-1">
+                    <span class="text-muted">Tax (<span id="posTaxLabelPct">5.00</span>%)</span>
+                    <span id="posTaxValue" class="fw-semibold text-white fm-tabular-nums">₹0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Discount</span>
+                    <span id="posDiscountValue" class="fw-semibold fm-tabular-nums" style="color: var(--fm-harvest-400);">-₹0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center border-top pt-2 fs-6 fw-bold text-white">
+                    <span>Grand Total</span>
+                    <span id="posTotalValue" class="fm-tabular-nums text-success">₹0.00</span>
+                  </div>
+                </div>
+
+                <button id="posCheckoutBtn" type="submit" class="btn btn-fm-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2" disabled>
+                  <i data-lucide="check-circle-2" class="fm-icon" aria-hidden="true"></i>
+                  <span>Complete Checkout</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Order Confirmation & Printable Receipt Modal -->
+  <div class="modal fade" id="posReceiptModal" tabindex="-1" aria-labelledby="posReceiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold text-white d-flex align-items-center gap-2" id="posReceiptModalLabel">
+            <i data-lucide="check-circle-2" class="fm-icon text-success" aria-hidden="true"></i>
+            <span>Order Confirmed &amp; Receipt</span>
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="posReceiptPrintArea" class="fm-receipt-box rounded-3 p-4 shadow-sm">
+            <div class="text-center border-bottom pb-3 mb-3">
+              <h3 class="h5 fw-bold text-white mb-1">FRESH MART GROCERY STORE</h3>
+              <div class="small text-muted">Retail Order Receipt</div>
+            </div>
+
+            <div class="row g-2 small mb-3">
+              <div class="col-sm-6">
+                <div><span class="text-muted">Order #:</span> <strong id="rcptOrderNumber" class="text-white fm-tabular-nums">—</strong></div>
+                <div><span class="text-muted">Date &amp; Time:</span> <span id="rcptOrderDate" class="text-white fm-tabular-nums">—</span></div>
+                <div><span class="text-muted">Customer:</span> <strong id="rcptCustomer" class="text-white">—</strong></div>
+              </div>
+              <div class="col-sm-6 text-sm-end">
+                <div><span class="text-muted">Payment Method:</span> <strong id="rcptPaymentMethod" class="text-white">—</strong></div>
+                <div><span class="text-muted">Payment Status:</span> <strong id="rcptPaymentStatus" class="text-white">—</strong></div>
+                <div><span class="text-muted">Order Status:</span> <strong id="rcptOrderStatus" class="text-success">Completed</strong></div>
+              </div>
+            </div>
+
+            <div class="table-responsive mb-3">
+              <table class="table table-sm fm-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-end">Unit Price</th>
+                    <th class="text-end">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody id="rcptItemsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="ms-auto" style="max-width: 290px;">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">Subtotal</span>
+                <span id="rcptSubtotal" class="text-white fm-tabular-nums">₹0.00</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">Tax (<span id="rcptTaxPct">5.00</span>%)</span>
+                <span id="rcptTax" class="text-white fm-tabular-nums">₹0.00</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-2">
+                <span class="text-muted">Discount</span>
+                <span id="rcptDiscount" class="fm-tabular-nums" style="color: var(--fm-harvest-400);">₹0.00</span>
+              </div>
+              <div class="d-flex justify-content-between fw-bold border-top pt-2 text-white">
+                <span>Grand Total</span>
+                <span id="rcptTotal" class="fm-tabular-nums text-success">₹0.00</span>
+              </div>
+            </div>
+
+            <div class="text-center small text-muted border-top mt-4 pt-3">
+              Thank you for shopping at Fresh Mart! Please retain this receipt for your records.
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button id="posNewSaleBtn" type="button" class="btn btn-fm-outline d-inline-flex align-items-center gap-1" data-bs-dismiss="modal">
+            <i data-lucide="plus-circle" class="fm-icon" aria-hidden="true"></i>
+            <span>New Sale</span>
+          </button>
+          <button id="posPrintReceiptBtn" type="button" class="btn btn-fm-primary d-inline-flex align-items-center gap-1">
+            <i data-lucide="printer" class="fm-icon" aria-hidden="true"></i>
+            <span>Print Receipt</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/product-images.js"></script>
+  <script src="js/pos.js"></script>
+</body>
+</html>

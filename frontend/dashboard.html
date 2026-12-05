@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Fresh Mart Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appShell" class="fm-app-shell" data-active-page="dashboard" data-page-title="Dashboard">
+    <main id="appMainContent" class="fm-main-content">
+      <!-- Wide Grocery Photography Banner -->
+      <section aria-label="Fresh Mart Store Banner" class="fm-hero-banner mb-4">
+        <img
+          src="images/banner-grocery.webp"
+          alt="Fresh Mart fresh produce display"
+          class="fm-hero-banner-img"
+        >
+        <div class="fm-hero-banner-overlay" aria-hidden="true"></div>
+        <div class="fm-hero-banner-content">
+          <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+            <div>
+              <span class="fm-hero-pill mb-2">
+                <i data-lucide="sparkles" class="fm-icon" aria-hidden="true"></i>
+                <span>Live Store Operations &bull; Real-Time MySQL Telemetry</span>
+              </span>
+              <h2 id="dashWelcomeHeading" class="h4 fw-bold text-white mb-1">Welcome back to Fresh Mart</h2>
+              <p class="small mb-0" style="color: #bce7d2;">
+                Monitor daily sales, category mix, low-stock thresholds, expiry batches, and fast retail billing.
+              </p>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <div class="btn-group btn-group-sm" role="group" aria-label="Dashboard time period">
+                <button type="button" class="btn btn-fm-primary" data-period="today">Today</button>
+                <button type="button" class="btn btn-fm-outline" data-period="week">7 Days</button>
+                <button type="button" class="btn btn-fm-outline" data-period="month">Month</button>
+                <button type="button" class="btn btn-fm-outline" data-period="all">All</button>
+              </div>
+              <button id="dashRefreshBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+                <i data-lucide="refresh-cw" class="fm-icon" aria-hidden="true"></i>
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Four Horizontal KPI Cards -->
+      <section aria-label="Key Performance Indicators" class="mb-4">
+        <div class="row g-3">
+          <div class="col-sm-6 col-xl-3">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="fm-kpi-label">Total Sales (<span id="kpiPeriodLabel">Today</span>)</div>
+                  <div id="kpiRevenue" class="fm-kpi-value fm-tabular-nums">₹0.00</div>
+                  <div id="kpiRevenueMeta" class="fm-kpi-meta text-success fw-semibold">—</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                  <i data-lucide="indian-rupee" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="fm-kpi-label">Orders Processed</div>
+                  <div id="kpiOrders" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div id="kpiOrdersMeta" class="fm-kpi-meta">—</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--teal" aria-hidden="true">
+                  <i data-lucide="receipt" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="fm-kpi-label">Active Products</div>
+                  <div id="kpiProducts" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div id="kpiProductsMeta" class="fm-kpi-meta">—</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--lime" aria-hidden="true">
+                  <i data-lucide="package" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="fm-kpi-label">Low Stock Watch</div>
+                  <div id="kpiLowStock" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div id="kpiLowStockMeta" class="fm-kpi-meta">—</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--amber" aria-hidden="true">
+                  <i data-lucide="alert-triangle" class="fm-icon"></i>
+                </span>
+              </div>
+              <div class="fm-submetric-row">
+                <span class="fm-submetric-pill" title="Expiry &amp; expiring-soon batches">
+                  <i data-lucide="calendar-x-2" class="fm-icon text-danger" aria-hidden="true"></i>
+                  <span>Exp: <strong id="kpiExpiry" class="text-white fm-tabular-nums">0</strong></span>
+                  <span id="kpiExpiryMeta" class="visually-hidden">—</span>
+                </span>
+                <span class="fm-submetric-pill" title="Pending purchase orders">
+                  <i data-lucide="truck" class="fm-icon text-success" aria-hidden="true"></i>
+                  <span>POs: <strong id="kpiPurchases" class="text-white fm-tabular-nums">0</strong></span>
+                  <span id="kpiPurchasesMeta" class="visually-hidden">—</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Quick Actions -->
+      <section aria-label="Quick Actions" class="mb-4">
+        <div class="row g-3">
+          <div class="col-sm-6 col-xl-3" id="qaPosCol">
+            <a href="pos.html" class="fm-action-card">
+              <span class="fm-action-icon" aria-hidden="true"><i data-lucide="shopping-cart" class="fm-icon"></i></span>
+              <span>
+                <span class="fm-action-title d-block">New POS Sale</span>
+                <span class="fm-action-desc d-block">Open checkout &amp; billing</span>
+              </span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-xl-3" id="qaInvCol">
+            <a href="inventory.html" class="fm-action-card">
+              <span class="fm-action-icon" aria-hidden="true"><i data-lucide="boxes" class="fm-icon"></i></span>
+              <span>
+                <span class="fm-action-title d-block">Inspect Inventory</span>
+                <span class="fm-action-desc d-block">Batches, stock &amp; expiry dates</span>
+              </span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-xl-3" id="qaProdCol">
+            <a href="products.html" class="fm-action-card">
+              <span class="fm-action-icon" aria-hidden="true"><i data-lucide="package-plus" class="fm-icon"></i></span>
+              <span>
+                <span class="fm-action-title d-block">Manage Products</span>
+                <span class="fm-action-desc d-block">Browse catalog SKUs &amp; prices</span>
+              </span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-xl-3" id="qaAlertsCol">
+            <button type="button" class="fm-action-card" data-quick-action="AlertsSection">
+              <span class="fm-action-icon fm-action-icon--harvest" aria-hidden="true"><i data-lucide="bell-ring" class="fm-icon"></i></span>
+              <span>
+                <span class="fm-action-title d-block">Review Stock Alerts</span>
+                <span class="fm-action-desc d-block">Jump to expired &amp; low items</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Large Sales Overview Line Chart + Category Sales Doughnut Chart -->
+      <section aria-label="Sales Analytics" class="mb-4">
+        <div class="row g-3">
+          <div class="col-xl-8">
+            <div class="fm-card h-100">
+              <div class="fm-card-header">
+                <div>
+                  <h3 class="fm-card-title">Sales Overview</h3>
+                  <div id="salesChartSubtitle" class="small text-muted">Daily Revenue Trend</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <div class="fm-chart-stat-pill">
+                    <span class="text-muted">Peak:</span>
+                    <strong id="chartPeakValue" class="text-success fm-tabular-nums">₹0.00</strong>
+                  </div>
+                  <div class="fm-chart-stat-pill">
+                    <span class="text-muted">Avg:</span>
+                    <strong id="chartAvgValue" class="text-white fm-tabular-nums">₹0.00</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="p-3 p-md-4">
+                <div id="salesTrendChartWrap" class="fm-chart-container">
+                  <div id="salesChartTooltip" class="fm-chart-tooltip fm-tabular-nums" role="status"></div>
+                  <svg id="salesTrendSvg" class="fm-chart-svg" viewBox="0 0 680 235" preserveAspectRatio="none" aria-label="Daily revenue trend chart"></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="fm-card h-100">
+              <div class="fm-card-header">
+                <h3 class="fm-card-title">Category Sales</h3>
+                <span id="categoryBreakdownBadge" class="badge fm-badge-lime">Today</span>
+              </div>
+              <div class="p-3">
+                <div class="mb-3 text-center">
+                  <svg id="categoryDoughnutSvg" class="fm-doughnut-svg" viewBox="0 0 180 180" aria-label="Category sales doughnut chart"></svg>
+                </div>
+                <div id="categoryBreakdownList" class="d-grid gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Bottom Panels: Stock Alerts, Recent Orders, Top Selling Products -->
+      <section aria-label="Store Activity Panels">
+        <div class="row g-3">
+          <div class="col-lg-6 col-xl-4" id="alertsSectionCard">
+            <div class="fm-card h-100">
+              <div class="fm-card-header">
+                <h3 class="fm-card-title">Stock Alerts</h3>
+                <select id="alertTypeFilter" class="form-select form-select-sm" aria-label="Filter alert type" style="width: 132px;">
+                  <option value="">All Alerts</option>
+                  <option value="Expired">Expired</option>
+                  <option value="Expiring Soon">Expiring Soon</option>
+                  <option value="Low Stock">Low Stock</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table fm-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Item / Batch</th>
+                      <th>Alert</th>
+                      <th class="text-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alertsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-xl-4">
+            <div class="fm-card h-100">
+              <div class="fm-card-header">
+                <h3 class="fm-card-title">Recent Orders</h3>
+                <search class="d-flex flex-wrap gap-1">
+                  <label for="orderSearchInput" class="visually-hidden">Search orders</label>
+                  <input
+                    id="orderSearchInput"
+                    type="search"
+                    class="form-control form-control-sm"
+                    placeholder="Order # / customer"
+                    style="width: 135px;"
+                  >
+                  <label for="orderStatusFilter" class="visually-hidden">Filter order status</label>
+                  <select id="orderStatusFilter" class="form-select form-select-sm" style="width: 105px;">
+                    <option value="">All</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </search>
+              </div>
+              <div class="table-responsive">
+                <table class="table fm-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Status</th>
+                      <th class="text-end">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentOrdersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-12 col-xl-4">
+            <div class="fm-card h-100">
+              <div class="fm-card-header">
+                <h3 class="fm-card-title">Top Selling Products</h3>
+                <span id="topProductsPeriodBadge" class="badge fm-badge-lime">Today</span>
+              </div>
+              <div class="p-3">
+                <div id="topSellingProductsList" class="d-grid gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/product-images.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

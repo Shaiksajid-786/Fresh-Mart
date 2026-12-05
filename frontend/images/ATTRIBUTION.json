@@ -1,0 +1,758 @@
+[
+  {
+    "slug": "bagels",
+    "local_path": "images/products/bagels.webp",
+    "commons_title": "File:Bagel-Plain-Alt.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bagel-Plain-Alt.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Bagel-Plain-Alt.jpg/960px-Bagel-Plain-Alt.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "baking-mix",
+    "local_path": "images/products/baking-mix.webp",
+    "commons_title": "File:Foodiesfeed.com pouring-honey-on-pancakes-with-walnuts.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg/960px-Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Mae Mu"
+  },
+  {
+    "slug": "banner-grocery",
+    "local_path": "images/banner-grocery.webp",
+    "commons_title": "File:Pepperseggplants.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pepperseggplants.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Pepperseggplants.jpg",
+    "license": "Public domain",
+    "artist": "Wikimedia Commons contributor"
+  },
+  {
+    "slug": "bars",
+    "local_path": "images/products/bars.webp",
+    "commons_title": "File:Chewy-Granola-Bar.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chewy-Granola-Bar.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Chewy-Granola-Bar.jpg/960px-Chewy-Granola-Bar.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "beef",
+    "local_path": "images/products/beef.webp",
+    "commons_title": "File:StripSteak.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:StripSteak.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/StripSteak.jpg/960px-StripSteak.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "\u2c6e"
+  },
+  {
+    "slug": "beer",
+    "local_path": "images/products/beer.webp",
+    "commons_title": "File:Beer bottles 2018 G1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Beer_bottles_2018_G1.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Beer_bottles_2018_G1.jpg/960px-Beer_bottles_2018_G1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "George Chernilevsky"
+  },
+  {
+    "slug": "biscuits",
+    "local_path": "images/products/biscuits.webp",
+    "commons_title": "File:Galleta Mar\u00eda.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Galleta_Mar%C3%ADa.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Galleta_Mar%C3%ADa.jpg/960px-Galleta_Mar%C3%ADa.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Di\u00e1doco, Bucephala"
+  },
+  {
+    "slug": "bowls",
+    "local_path": "images/products/bowls.webp",
+    "commons_title": "File:BuddhaBowlLot.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BuddhaBowlLot.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/BuddhaBowlLot.jpg/960px-BuddhaBowlLot.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "PizzaMan"
+  },
+  {
+    "slug": "bread",
+    "local_path": "images/products/bread.webp",
+    "commons_title": "File:Baguette.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Baguette.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Baguette.jpg/960px-Baguette.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Lionel Allorge"
+  },
+  {
+    "slug": "butter",
+    "local_path": "images/products/butter.webp",
+    "commons_title": "File:NCI butter.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:NCI_butter.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/NCI_butter.jpg/960px-NCI_butter.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Renee Comet (National Cancer Institute)"
+  },
+  {
+    "slug": "cakes",
+    "local_path": "images/products/cakes.webp",
+    "commons_title": "File:Drakes-Coffee-Cake.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Drakes-Coffee-Cake.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Drakes-Coffee-Cake.jpg/960px-Drakes-Coffee-Cake.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "cat-alcohol",
+    "local_path": "images/categories/cat-alcohol.webp",
+    "commons_title": "File:Red and white wine in glass.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Red_and_white_wine_in_glass.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Red_and_white_wine_in_glass.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY-SA 2.5",
+    "artist": "Andr\u00e9 Karwath"
+  },
+  {
+    "slug": "cat-bakery",
+    "local_path": "images/categories/cat-bakery.webp",
+    "commons_title": "File:Fresh made bread 05.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fresh_made_bread_05.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Fresh_made_bread_05.jpg/960px-Fresh_made_bread_05.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "FranHogan"
+  },
+  {
+    "slug": "cat-baking",
+    "local_path": "images/categories/cat-baking.webp",
+    "commons_title": "File:Freshly baked bread loaves.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Freshly_baked_bread_loaves.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Freshly_baked_bread_loaves.jpg/960px-Freshly_baked_bread_loaves.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "Flickr.com user \"FotoDawg\""
+  },
+  {
+    "slug": "cat-beverages",
+    "local_path": "images/categories/cat-beverages.webp",
+    "commons_title": "File:\uc0e4\uc778\uba38\uc2a4\ucea3\uadf8\ub9b0\uc8fc\uc2a4.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%EC%83%A4%EC%9D%B8%EB%A8%B8%EC%8A%A4%EC%BA%A3%EA%B7%B8%EB%A6%B0%EC%A3%BC%EC%8A%A4.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/%EC%83%A4%EC%9D%B8%EB%A8%B8%EC%8A%A4%EC%BA%A3%EA%B7%B8%EB%A6%B0%EC%A3%BC%EC%8A%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY 2.0 kr",
+    "artist": "Cindy"
+  },
+  {
+    "slug": "cat-breakfast",
+    "local_path": "images/categories/cat-breakfast.webp",
+    "commons_title": "File:Breakfast at the Black Bear Diner.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Breakfast_at_the_Black_Bear_Diner.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Breakfast_at_the_Black_Bear_Diner.jpg/960px-Breakfast_at_the_Black_Bear_Diner.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kiddo27"
+  },
+  {
+    "slug": "cat-candy",
+    "local_path": "images/categories/cat-candy.webp",
+    "commons_title": "File:Candy in Damascus.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Candy_in_Damascus.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Candy_in_Damascus.jpg/960px-Candy_in_Damascus.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "Elisa  Azzali"
+  },
+  {
+    "slug": "cat-condiments",
+    "local_path": "images/categories/cat-condiments.webp",
+    "commons_title": "File:SaltPepper.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SaltPepper.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/SaltPepper.jpg/960px-SaltPepper.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "OmarSharif1234"
+  },
+  {
+    "slug": "cat-dairy",
+    "local_path": "images/categories/cat-dairy.webp",
+    "commons_title": "File:DairyProductsGermany.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:DairyProductsGermany.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/DairyProductsGermany.jpg/960px-DairyProductsGermany.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Alexschneider250"
+  },
+  {
+    "slug": "cat-dairy-eggs",
+    "local_path": "images/categories/cat-dairy-eggs.webp",
+    "commons_title": "File:International cheese platters.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:International_cheese_platters.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/International_cheese_platters.jpg/960px-International_cheese_platters.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "Tim Reckmann"
+  },
+  {
+    "slug": "cat-deli",
+    "local_path": "images/categories/cat-deli.webp",
+    "commons_title": "File:Saucisson 02.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Saucisson_02.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Saucisson_02.JPG/960px-Saucisson_02.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "User:Arnaud 25"
+  },
+  {
+    "slug": "cat-food",
+    "local_path": "images/products/cat-food.webp",
+    "commons_title": "File:Gastrointestinal Haiball cat dry food (Royal Canin).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gastrointestinal_Haiball_cat_dry_food_(Royal_Canin).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg/960px-Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "GF38storic"
+  },
+  {
+    "slug": "cat-frozen",
+    "local_path": "images/categories/cat-frozen.webp",
+    "commons_title": "File:Frozen berries (35379207760).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Frozen_berries_(35379207760).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Frozen_berries_%2835379207760%29.jpg/960px-Frozen_berries_%2835379207760%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "I saw_that"
+  },
+  {
+    "slug": "cat-grains",
+    "local_path": "images/categories/cat-grains.webp",
+    "commons_title": "File:Les Plantes Cultivades. Cereals. Imatge 119.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Les_Plantes_Cultivades._Cereals._Imatge_119.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Les_Plantes_Cultivades._Cereals._Imatge_119.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY-SA 3.0",
+    "artist": "File:Les_plantes_cultivades._Cereals_(2008).djvu: Miquel Pujol Palol\nderivative "
+  },
+  {
+    "slug": "cat-grocery",
+    "local_path": "images/categories/cat-grocery.webp",
+    "commons_title": "File:Stop&Shop.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Stop%26Shop.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Stop%26Shop.jpg/960px-Stop%26Shop.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "NYC Guru"
+  },
+  {
+    "slug": "cat-meat",
+    "local_path": "images/categories/cat-meat.webp",
+    "commons_title": "File:FoodMeat.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:FoodMeat.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/FoodMeat.jpg/960px-FoodMeat.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Unknown photographer"
+  },
+  {
+    "slug": "cat-pet",
+    "local_path": "images/categories/cat-pet.webp",
+    "commons_title": "File:Pet Food Aisle.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pet_Food_Aisle.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Pet_Food_Aisle.jpg/960px-Pet_Food_Aisle.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Jeffrey O. Gustafson assumed (based on copy"
+  },
+  {
+    "slug": "cat-prepared",
+    "local_path": "images/categories/cat-prepared.webp",
+    "commons_title": "File:BuddhaBowlLot.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BuddhaBowlLot.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/BuddhaBowlLot.jpg/960px-BuddhaBowlLot.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "PizzaMan"
+  },
+  {
+    "slug": "cat-produce",
+    "local_path": "images/categories/cat-produce.webp",
+    "commons_title": "File:Fruit Platter- Seasonal Fruits.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fruit_Platter-_Seasonal_Fruits.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Fruit_Platter-_Seasonal_Fruits.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY 4.0",
+    "artist": "\u0631\u0648\u062a\u0627\u0646\u0627"
+  },
+  {
+    "slug": "cat-snacks",
+    "local_path": "images/categories/cat-snacks.webp",
+    "commons_title": "File:Gorp.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gorp.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Gorp.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY-SA 3.0",
+    "artist": "ImGz"
+  },
+  {
+    "slug": "cereal",
+    "local_path": "images/products/cereal.webp",
+    "commons_title": "File:Froot-Loops-Cereal-Bowl.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Froot-Loops-Cereal-Bowl.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Froot-Loops-Cereal-Bowl.jpg/960px-Froot-Loops-Cereal-Bowl.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "cheese",
+    "local_path": "images/products/cheese.webp",
+    "commons_title": "File:Somerset-Cheddar.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Somerset-Cheddar.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Somerset-Cheddar.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY-SA 3.0",
+    "artist": "J.P.Lon"
+  },
+  {
+    "slug": "chicken",
+    "local_path": "images/products/chicken.webp",
+    "commons_title": "File:Simple Chicken Fillet with Rice and a bowl of soup.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Simple_Chicken_Fillet_with_Rice_and_a_bowl_of_soup.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Simple_Chicken_Fillet_with_Rice_and_a_bowl_of_soup.jpg/960px-Simple_Chicken_Fillet_with_Rice_and_a_bowl_of_soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "Sinchen.Lin"
+  },
+  {
+    "slug": "chips",
+    "local_path": "images/products/chips.webp",
+    "commons_title": "File:Potato-Chips.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Potato-Chips.jpg/960px-Potato-Chips.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Evan-Amos          for those who dont know, this guy wrote this"
+  },
+  {
+    "slug": "chocolate",
+    "local_path": "images/products/chocolate.webp",
+    "commons_title": "File:Green and Black's dark chocolate bar 2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Green_and_Black%27s_dark_chocolate_bar_2.jpg/960px-Green_and_Black%27s_dark_chocolate_bar_2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Mx. Granger"
+  },
+  {
+    "slug": "coffee",
+    "local_path": "images/products/coffee.webp",
+    "commons_title": "File:Coffee-Beans.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Coffee-Beans.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Coffee-Beans.jpg/960px-Coffee-Beans.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "cold-cuts",
+    "local_path": "images/products/cold-cuts.webp",
+    "commons_title": "File:Salami aka.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Salami_aka.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Salami_aka.jpg/960px-Salami_aka.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 2.5",
+    "artist": "Andr\u00e9 Karwath aka Aka"
+  },
+  {
+    "slug": "cookies",
+    "local_path": "images/products/cookies.webp",
+    "commons_title": "File:Pep-Farm-Cookie-Alt.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pep-Farm-Cookie-Alt.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Pep-Farm-Cookie-Alt.jpg/960px-Pep-Farm-Cookie-Alt.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "crackers",
+    "local_path": "images/products/crackers.webp",
+    "commons_title": "File:Saltine-Crackers.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Saltine-Crackers.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Saltine-Crackers.JPG/960px-Saltine-Crackers.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "deli-prepared",
+    "local_path": "images/products/deli-prepared.webp",
+    "commons_title": "File:Submarine sandwich with toppings and dijon mustard.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Submarine_sandwich_with_toppings_and_dijon_mustard.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Submarine_sandwich_with_toppings_and_dijon_mustard.jpg/960px-Submarine_sandwich_with_toppings_and_dijon_mustard.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "jeffreyw"
+  },
+  {
+    "slug": "dog-food",
+    "local_path": "images/products/dog-food.webp",
+    "commons_title": "File:Dog food in a bowl.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dog_food_in_a_bowl.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Dog_food_in_a_bowl.jpg/960px-Dog_food_in_a_bowl.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 2.0",
+    "artist": "James Redekop"
+  },
+  {
+    "slug": "eggs",
+    "local_path": "images/products/eggs.webp",
+    "commons_title": "File:White-&-Brown-Eggs.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:White-%26-Brown-Eggs.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/White-%26-Brown-Eggs.jpg/960px-White-%26-Brown-Eggs.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "energy-drinks",
+    "local_path": "images/products/energy-drinks.webp",
+    "commons_title": "File:Energy Drink Display.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Energy_Drink_Display.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Energy_Drink_Display.jpg/960px-Energy_Drink_Display.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Coolgurl5555"
+  },
+  {
+    "slug": "fish",
+    "local_path": "images/products/fish.webp",
+    "commons_title": "File:Sashimi - Maguro Restaurant, Bangna, Bangkok (44856596864).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sashimi_-_Maguro_Restaurant,_Bangna,_Bangkok_(44856596864).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Sashimi_-_Maguro_Restaurant%2C_Bangna%2C_Bangkok_%2844856596864%29.jpg/960px-Sashimi_-_Maguro_Restaurant%2C_Bangna%2C_Bangkok_%2844856596864%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "Vee Satayamas from Bangkok, Thailand"
+  },
+  {
+    "slug": "flour",
+    "local_path": "images/products/flour.webp",
+    "commons_title": "File:Soy powder.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Soy_powder.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Soy_powder.jpg/960px-Soy_powder.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Tiia Monto"
+  },
+  {
+    "slug": "frozen-meals",
+    "local_path": "images/products/frozen-meals.webp",
+    "commons_title": "File:Ready to eat microwave food (TV dinner) Currywurst with French fries.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ready_to_eat_microwave_food_(TV_dinner)_Currywurst_with_French_fries.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ready_to_eat_microwave_food_%28TV_dinner%29_Currywurst_with_French_fries.JPG/960px-Ready_to_eat_microwave_food_%28TV_dinner%29_Currywurst_with_French_fries.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 2.0",
+    "artist": "User:Mattes"
+  },
+  {
+    "slug": "frozen-veggies",
+    "local_path": "images/products/frozen-veggies.webp",
+    "commons_title": "File:\u4e09\u8272\u8c46.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E8%89%B2%E8%B1%86.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/%E4%B8%89%E8%89%B2%E8%B1%86.jpg/960px-%E4%B8%89%E8%89%B2%E8%B1%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kerolf666"
+  },
+  {
+    "slug": "granola",
+    "local_path": "images/products/granola.webp",
+    "commons_title": "File:Quaker-Oats-ChocChip-Granola.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Quaker-Oats-ChocChip-Granola.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Quaker-Oats-ChocChip-Granola.jpg/960px-Quaker-Oats-ChocChip-Granola.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Evan-Amos"
+  },
+  {
+    "slug": "grocery-fallback",
+    "local_path": "images/products/grocery-fallback.webp",
+    "commons_title": "File:Fruit Platter- Seasonal Fruits.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fruit_Platter-_Seasonal_Fruits.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Fruit_Platter-_Seasonal_Fruits.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY 4.0",
+    "artist": "\u0631\u0648\u062a\u0627\u0646\u0627"
+  },
+  {
+    "slug": "gummies",
+    "local_path": "images/products/gummies.webp",
+    "commons_title": "File:Fale - Barcellona - 194.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fale_-_Barcellona_-_194.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Fale_-_Barcellona_-_194.jpg/960px-Fale_-_Barcellona_-_194.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Fabio Alessandro Locati"
+  },
+  {
+    "slug": "hard-candy",
+    "local_path": "images/products/hard-candy.webp",
+    "commons_title": "File:HardCandy.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:HardCandy.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/HardCandy.jpg/960px-HardCandy.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Adam Zivner"
+  },
+  {
+    "slug": "hot-sauce",
+    "local_path": "images/products/hot-sauce.webp",
+    "commons_title": "File:Fermented hot sauce.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fermented_hot_sauce.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Fermented_hot_sauce.jpg/960px-Fermented_hot_sauce.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 2.0",
+    "artist": "Veganbaking.net from USA"
+  },
+  {
+    "slug": "ice-cream",
+    "local_path": "images/products/ice-cream.webp",
+    "commons_title": "File:Ice cream sundae.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ice_cream_sundae.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Ice_cream_sundae.jpg/960px-Ice_cream_sundae.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Renee Comet (Photographer)"
+  },
+  {
+    "slug": "juice",
+    "local_path": "images/products/juice.webp",
+    "commons_title": "File:Apfelsaft im Glas.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Apfelsaft_im_Glas.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Apfelsaft_im_Glas.jpg/960px-Apfelsaft_im_Glas.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Verband der deutschen Fruchtsaftindustrie e.V."
+  },
+  {
+    "slug": "ketchup",
+    "local_path": "images/products/ketchup.webp",
+    "commons_title": "File:Ketchup 20160918 181342 (cropped).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ketchup_20160918_181342_(cropped).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ketchup_20160918_181342_%28cropped%29.jpg/960px-Ketchup_20160918_181342_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 4.0",
+    "artist": "Kim Holger Kelting"
+  },
+  {
+    "slug": "milk",
+    "local_path": "images/products/milk.webp",
+    "commons_title": "File:Glass of Milk (33657535532).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glass_of_Milk_%2833657535532%29.jpg/960px-Glass_of_Milk_%2833657535532%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "NIAID"
+  },
+  {
+    "slug": "mints",
+    "local_path": "images/products/mints.webp",
+    "commons_title": "File:Scotch mints.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Scotch_mints.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Scotch_mints.JPG/960px-Scotch_mints.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Themightyquill"
+  },
+  {
+    "slug": "mustard",
+    "local_path": "images/products/mustard.webp",
+    "commons_title": "File:Mustard.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mustard.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Mustard.JPG/960px-Mustard.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "fuji01"
+  },
+  {
+    "slug": "noodles",
+    "local_path": "images/products/noodles.webp",
+    "commons_title": "File:Mama instant noodle block.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mama_instant_noodle_block.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Mama_instant_noodle_block.jpg/960px-Mama_instant_noodle_block.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Takeaway"
+  },
+  {
+    "slug": "nuts",
+    "local_path": "images/products/nuts.webp",
+    "commons_title": "File:Mixed nuts small white1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mixed_nuts_small_white1.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Mixed_nuts_small_white1.jpg/960px-Mixed_nuts_small_white1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "User:Melchoir"
+  },
+  {
+    "slug": "oatmeal",
+    "local_path": "images/products/oatmeal.webp",
+    "commons_title": "File:Rolled oats.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rolled_oats.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Rolled_oats.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "Public domain",
+    "artist": "en:user:Hankwang"
+  },
+  {
+    "slug": "orange-juice",
+    "local_path": "images/products/orange-juice.webp",
+    "commons_title": "File:Orangejuice.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Orangejuice.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Orangejuice.jpg/960px-Orangejuice.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "rawpixel.com"
+  },
+  {
+    "slug": "pasta",
+    "local_path": "images/products/pasta.webp",
+    "commons_title": "File:Spaghettoni.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Spaghettoni.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Spaghettoni.jpg/960px-Spaghettoni.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Nnaluci"
+  },
+  {
+    "slug": "pastries",
+    "local_path": "images/products/pastries.webp",
+    "commons_title": "File:Croissant-Petr Kratochvil.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Croissant-Petr_Kratochvil.jpg/960px-Croissant-Petr_Kratochvil.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Petr Kratochvil"
+  },
+  {
+    "slug": "pet-treats",
+    "local_path": "images/products/pet-treats.webp",
+    "commons_title": "File:A Dog biscuit.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_Dog_biscuit.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/A_Dog_biscuit.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY-SA 2.0",
+    "artist": "germanny"
+  },
+  {
+    "slug": "pizza",
+    "local_path": "images/products/pizza.webp",
+    "commons_title": "File:Pizza-3007395.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/960px-Pizza-3007395.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "igorovsyannykov"
+  },
+  {
+    "slug": "popcorn",
+    "local_path": "images/products/popcorn.webp",
+    "commons_title": "File:Popcorn - Studio - 2011.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Popcorn_-_Studio_-_2011.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Popcorn_-_Studio_-_2011.jpg/960px-Popcorn_-_Studio_-_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Bill Ebbesen"
+  },
+  {
+    "slug": "pork",
+    "local_path": "images/products/pork.webp",
+    "commons_title": "File:Pork chops 167541218.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pork_chops_167541218.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Pork_chops_167541218.jpg/960px-Pork_chops_167541218.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "penny from Oakland, California, USA"
+  },
+  {
+    "slug": "quinoa",
+    "local_path": "images/products/quinoa.webp",
+    "commons_title": "File:Quinoa grain bowl brunch at Caravan Bankside, London, UK (36736487911).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Quinoa_grain_bowl_brunch_at_Caravan_Bankside,_London,_UK_(36736487911).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Quinoa_grain_bowl_brunch_at_Caravan_Bankside%2C_London%2C_UK_%2836736487911%29.jpg/960px-Quinoa_grain_bowl_brunch_at_Caravan_Bankside%2C_London%2C_UK_%2836736487911%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "Bex Walton from London, England"
+  },
+  {
+    "slug": "rice",
+    "local_path": "images/products/rice.webp",
+    "commons_title": "File:Half a cup of rice. Brown rice is the best choice.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Half_a_cup_of_rice._Brown_rice_is_the_best_choice.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Half_a_cup_of_rice._Brown_rice_is_the_best_choice.JPG/960px-Half_a_cup_of_rice._Brown_rice_is_the_best_choice.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Hannahdownes"
+  },
+  {
+    "slug": "salads",
+    "local_path": "images/products/salads.webp",
+    "commons_title": "File:5aday salad.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:5aday_salad.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/5aday_salad.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "Public domain",
+    "artist": ""
+  },
+  {
+    "slug": "shrimp",
+    "local_path": "images/products/shrimp.webp",
+    "commons_title": "File:Spicy fried King Prawns.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Spicy_fried_King_Prawns.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Spicy_fried_King_Prawns.jpg/960px-Spicy_fried_King_Prawns.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "rovingI"
+  },
+  {
+    "slug": "soda",
+    "local_path": "images/products/soda.webp",
+    "commons_title": "File:Tumbler of cola with ice.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tumbler_of_cola_with_ice.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Tumbler_of_cola_with_ice.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY 2.0",
+    "artist": "Simon Cousins from High Wycombe, England"
+  },
+  {
+    "slug": "soups",
+    "local_path": "images/products/soups.webp",
+    "commons_title": "File:Tomato soup, plant-based (44040252791).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tomato_soup,_plant-based_(44040252791).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Tomato_soup%2C_plant-based_%2844040252791%29.jpg/960px-Tomato_soup%2C_plant-based_%2844040252791%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "artist": "Ella Olsson from Stockholm, Sweden"
+  },
+  {
+    "slug": "soy-sauce",
+    "local_path": "images/products/soy-sauce.webp",
+    "commons_title": "File:Soy sauce 2.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Soy_sauce_2.jpg/960px-Soy_sauce_2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 2.0 kr",
+    "artist": "\uad6d\ub9bd\uad6d\uc5b4\uc6d0"
+  },
+  {
+    "slug": "spices",
+    "local_path": "images/products/spices.webp",
+    "commons_title": "File:Spices1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Spices1.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Spices1.jpg/960px-Spices1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Photo taken by Bertrand Devouard"
+  },
+  {
+    "slug": "spirits",
+    "local_path": "images/products/spirits.webp",
+    "commons_title": "File:Bottle-white-background-1024x1024-1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bottle-white-background-1024x1024-1.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bottle-white-background-1024x1024-1.jpg/960px-Bottle-white-background-1024x1024-1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Mshoer"
+  },
+  {
+    "slug": "sugar",
+    "local_path": "images/products/sugar.webp",
+    "commons_title": "File:Sucre blanc cassonade complet rapadura.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sucre_blanc_cassonade_complet_rapadura.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Sucre_blanc_cassonade_complet_rapadura.jpg/960px-Sucre_blanc_cassonade_complet_rapadura.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Romain Behar"
+  },
+  {
+    "slug": "tea",
+    "local_path": "images/products/tea.webp",
+    "commons_title": "File:Longjing tea steeping in gaiwan.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Longjing_tea_steeping_in_gaiwan.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Longjing_tea_steeping_in_gaiwan.jpg/960px-Longjing_tea_steeping_in_gaiwan.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Difference engine"
+  },
+  {
+    "slug": "water",
+    "local_path": "images/products/water.webp",
+    "commons_title": "File:Water Bottle (51308317077).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Water_Bottle_(51308317077).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Water_Bottle_%2851308317077%29.jpg/960px-Water_Bottle_%2851308317077%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Alabama Extension"
+  },
+  {
+    "slug": "wine",
+    "local_path": "images/products/wine.webp",
+    "commons_title": "File:Glass of Red Wine with a bottle of Red Wine - Evan Swigart.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Glass_of_Red_Wine_with_a_bottle_of_Red_Wine_-_Evan_Swigart.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Glass_of_Red_Wine_with_a_bottle_of_Red_Wine_-_Evan_Swigart.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC BY 2.0",
+    "artist": "Evan Swigart from Chicago, USA"
+  },
+  {
+    "slug": "wraps",
+    "local_path": "images/products/wraps.webp",
+    "commons_title": "File:Smoked chicken and avocado wrap.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Smoked_chicken_and_avocado_wrap.jpg/960px-Smoked_chicken_and_avocado_wrap.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Takeaway"
+  },
+  {
+    "slug": "yeast",
+    "local_path": "images/products/yeast.webp",
+    "commons_title": "File:\u0414\u0440\u043e\u0436\u0436\u0438 \u0441\u0443\u0445\u0438\u0435 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0435 - Active dry yeast.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%80%D0%BE%D0%B6%D0%B6%D0%B8_%D1%81%D1%83%D1%85%D0%B8%D0%B5_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5_-_Active_dry_yeast.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%D0%94%D1%80%D0%BE%D0%B6%D0%B6%D0%B8_%D1%81%D1%83%D1%85%D0%B8%D0%B5_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5_-_Active_dry_yeast.JPG/960px-%D0%94%D1%80%D0%BE%D0%B6%D0%B6%D0%B8_%D1%81%D1%83%D1%85%D0%B8%D0%B5_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5_-_Active_dry_yeast.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "artist": "Shliphmash"
+  },
+  {
+    "slug": "yogurt",
+    "local_path": "images/products/yogurt.webp",
+    "commons_title": "File:Natural Yoghurt.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Natural_Yoghurt.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Natural_Yoghurt.jpg/960px-Natural_Yoghurt.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tiia Monto"
+  }
+]

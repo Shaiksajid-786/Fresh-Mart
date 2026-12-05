@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management | Fresh Mart Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appShell" class="fm-app-shell" data-active-page="inventory" data-page-title="Inventory">
+    <main id="appMainContent" class="fm-main-content">
+      <!-- 1. Inventory Dashboard KPIs (5 Live API Cards) -->
+      <section aria-label="Inventory Dashboard Metrics" class="mb-4">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-3">
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Batches</div>
+                  <div id="invKpiBatches" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Tracked inventory lots</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                  <i data-lucide="layers" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Stock Qty</div>
+                  <div id="invKpiUnits" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Units in stock summary</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--teal" aria-hidden="true">
+                  <i data-lucide="boxes" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Products In Stock</div>
+                  <div id="invKpiAvailableProducts" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Qty &gt; 0 units</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--lime" aria-hidden="true">
+                  <i data-lucide="package-check" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Low-Stock (&lt;10)</div>
+                  <div id="invKpiLowProducts" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Includes out-of-stock</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--amber" aria-hidden="true">
+                  <i data-lucide="alert-triangle" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Out of Stock</div>
+                  <div id="invKpiOutProducts" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Zero remaining units</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--red" aria-hidden="true">
+                  <i data-lucide="package-x" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs & Primary Actions -->
+      <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-3">
+        <div class="fm-module-tabs flex-wrap" role="tablist" aria-label="Inventory sections">
+          <button
+            id="tabBatchesBtn"
+            type="button"
+            class="fm-module-tab active"
+            role="tab"
+            aria-selected="true"
+            data-inv-tab="batches"
+          >
+            <i data-lucide="layers" class="fm-icon" aria-hidden="true"></i>
+            <span>Inventory Batches</span>
+          </button>
+          <button
+            id="tabMonitorBtn"
+            type="button"
+            class="fm-module-tab"
+            role="tab"
+            aria-selected="false"
+            data-inv-tab="monitor"
+          >
+            <i data-lucide="activity" class="fm-icon" aria-hidden="true"></i>
+            <span>Stock Monitoring</span>
+          </button>
+          <button
+            id="tabMovementsBtn"
+            type="button"
+            class="fm-module-tab"
+            role="tab"
+            aria-selected="false"
+            data-inv-tab="movements"
+          >
+            <i data-lucide="arrow-left-right" class="fm-icon" aria-hidden="true"></i>
+            <span>Stock Movements</span>
+          </button>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button id="openAddMovementBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1 d-none">
+            <i data-lucide="arrow-left-right" class="fm-icon" aria-hidden="true"></i>
+            <span>Record Movement</span>
+          </button>
+          <button id="openAddBatchBtn" type="button" class="btn btn-fm-primary btn-sm d-inline-flex align-items-center gap-1 d-none">
+            <i data-lucide="plus" class="fm-icon" aria-hidden="true"></i>
+            <span>Add Batch</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: INVENTORY BATCH MANAGEMENT -->
+      <section id="panelBatches" aria-label="Inventory Batch Management">
+        <div class="fm-card mb-3">
+          <div class="p-3">
+            <search>
+              <div class="row g-2 align-items-end">
+                <div class="col-md-4 col-xl-4">
+                  <label for="batchSearchInput" class="form-label small fw-semibold mb-1">Search Batches</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text">
+                      <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                    </span>
+                    <input
+                      id="batchSearchInput"
+                      type="search"
+                      class="form-control"
+                      placeholder="Batch #, product, SKU..."
+                    >
+                  </div>
+                </div>
+
+                <div class="col-sm-4 col-md-3 col-xl-3">
+                  <label for="batchProductFilter" class="form-label small fw-semibold mb-1">Product</label>
+                  <select id="batchProductFilter" class="form-select form-select-sm">
+                    <option value="">All Products</option>
+                  </select>
+                </div>
+
+                <div class="col-sm-4 col-md-2 col-xl-2">
+                  <label for="batchStatusFilter" class="form-label small fw-semibold mb-1">Status</label>
+                  <select id="batchStatusFilter" class="form-select form-select-sm">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="expiring">Expiring Soon</option>
+                    <option value="expired">Expired</option>
+                    <option value="depleted">Depleted (0)</option>
+                  </select>
+                </div>
+
+                <div class="col-sm-4 col-md-3 col-xl-3">
+                  <label for="batchSortSelect" class="form-label small fw-semibold mb-1">Sort By</label>
+                  <select id="batchSortSelect" class="form-select form-select-sm">
+                    <option value="expiry_asc">Expiry (Nearest)</option>
+                    <option value="expiry_desc">Expiry (Furthest)</option>
+                    <option value="qty_asc">Remaining Qty (Low–High)</option>
+                    <option value="qty_desc">Remaining Qty (High–Low)</option>
+                    <option value="received_desc">Received Date (Newest)</option>
+                  </select>
+                </div>
+              </div>
+            </search>
+          </div>
+        </div>
+
+        <div class="fm-card">
+          <div class="fm-card-header">
+            <div>
+              <h2 class="fm-card-title">Inventory Batches</h2>
+              <div id="batchTableMeta" class="small text-muted">Loading inventory batches...</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label for="batchPageSizeSelect" class="small text-muted mb-0">Rows:</label>
+              <select id="batchPageSizeSelect" class="form-select form-select-sm" style="width: 74px;">
+                <option value="6" selected>6</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+              </select>
+              <button id="batchResetFiltersBtn" type="button" class="btn btn-link btn-sm text-success text-decoration-none p-0 ms-1">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table fm-table mb-0">
+              <thead>
+                <tr>
+                  <th>Batch #</th>
+                  <th>Product</th>
+                  <th>Mfg Date</th>
+                  <th>Received Date</th>
+                  <th>Expiry &amp; Countdown</th>
+                  <th class="text-center">Qty Received</th>
+                  <th style="min-width: 130px;">Remaining</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="batchTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="batchPaginationBar" class="p-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 d-none">
+            <span id="batchPageSummary" class="small text-muted">Page 1 of 1</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Batch pagination">
+              <button id="batchPrevPageBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+              <button id="batchNextPageBtn" type="button" class="btn btn-outline-secondary">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STOCK MONITORING -->
+      <section id="panelMonitor" class="d-none" aria-label="Stock Monitoring">
+        <div class="fm-card mb-3">
+          <div class="p-3">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+              <div id="monStatusPills" class="fm-pos-category-bar" role="group" aria-label="Stock monitoring filters">
+                <button type="button" class="fm-pos-cat-btn active" data-mon-filter="all">All Products</button>
+                <button type="button" class="fm-pos-cat-btn" data-mon-filter="available">Available Stock</button>
+                <button type="button" class="fm-pos-cat-btn" data-mon-filter="low">Low Stock (&lt;10)</button>
+                <button type="button" class="fm-pos-cat-btn" data-mon-filter="out">Out of Stock</button>
+                <button type="button" class="fm-pos-cat-btn" data-mon-filter="expiring">Expiring Soon</button>
+                <button type="button" class="fm-pos-cat-btn" data-mon-filter="expired">Expired Batches</button>
+              </div>
+              <search style="min-width: 240px;">
+                <label for="monSearchInput" class="visually-hidden">Search stock monitor</label>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">
+                    <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                  </span>
+                  <input id="monSearchInput" type="search" class="form-control" placeholder="Search product or SKU...">
+                </div>
+              </search>
+            </div>
+          </div>
+        </div>
+
+        <div class="fm-card">
+          <div class="fm-card-header">
+            <div>
+              <h2 class="fm-card-title">Product Stock &amp; Expiry Health</h2>
+              <span id="monResultsMeta" class="small text-muted">Loading stock summary...</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label for="monPageSizeSelect" class="small text-muted mb-0">Rows:</label>
+              <select id="monPageSizeSelect" class="form-select form-select-sm" style="width: 78px;">
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table fm-table mb-0">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th style="min-width: 150px;">Available Stock</th>
+                  <th>Nearest Expiry</th>
+                  <th>Status &amp; Warnings</th>
+                  <th class="text-end">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="monTableBody"></tbody>
+            </table>
+          </div>
+          <div id="monPaginationBar" class="p-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 d-none">
+            <span id="monPageSummary" class="small text-muted">Page 1 of 1</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Monitoring pagination">
+              <button id="monPrevPageBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+              <button id="monNextPageBtn" type="button" class="btn btn-outline-secondary">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STOCK MOVEMENT HISTORY -->
+      <section id="panelMovements" class="d-none" aria-label="Stock Movement History">
+        <div class="fm-card mb-3">
+          <div class="p-3">
+            <search>
+              <div class="row g-2 align-items-end">
+                <div class="col-md-5">
+                  <label for="movSearchInput" class="form-label small fw-semibold mb-1">Search Movements</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text">
+                      <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                    </span>
+                    <input
+                      id="movSearchInput"
+                      type="search"
+                      class="form-control"
+                      placeholder="Product, batch #, reference, or notes..."
+                    >
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                  <label for="movTypeFilter" class="form-label small fw-semibold mb-1">Movement Type</label>
+                  <select id="movTypeFilter" class="form-select form-select-sm">
+                    <option value="">All Types</option>
+                    <option value="IN">IN (Stock Received)</option>
+                    <option value="OUT">OUT (Stock Issued)</option>
+                    <option value="ADJUSTMENT">ADJUSTMENT (Stock Deduction)</option>
+                  </select>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <label for="movProductFilter" class="form-label small fw-semibold mb-1">Product</label>
+                  <select id="movProductFilter" class="form-select form-select-sm">
+                    <option value="">All Products</option>
+                  </select>
+                </div>
+              </div>
+            </search>
+          </div>
+        </div>
+
+        <div class="fm-card">
+          <div class="fm-card-header">
+            <h2 class="fm-card-title">Stock Movement History</h2>
+            <span id="movResultsMeta" class="small text-muted">Loading stock movements...</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table fm-table mb-0">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Product</th>
+                  <th>Batch #</th>
+                  <th>Type</th>
+                  <th class="text-end">Qty</th>
+                  <th>Reference</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="movTableBody"></tbody>
+            </table>
+          </div>
+          <div id="movPaginationBar" class="p-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 d-none">
+            <span id="movPageSummary" class="small text-muted">Page 1 of 1</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Movements pagination">
+              <button id="movPrevPageBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+              <button id="movNextPageBtn" type="button" class="btn btn-outline-secondary">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Batch Detail Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="batchDetailDrawer" aria-labelledby="batchDrawerTitle" style="width: min(460px, 100vw);">
+    <div class="offcanvas-header border-bottom">
+      <div>
+        <span id="batchDrawerNumber" class="badge fm-badge-lime mb-1">BATCH</span>
+        <h2 class="offcanvas-title h5 fw-bold text-white" id="batchDrawerTitle">Batch Details</h2>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span id="batchDrawerStatus" class="badge fm-badge-lime">Active</span>
+        <span id="batchDrawerCountdown" class="small fw-semibold"></span>
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Batch ID</div>
+            <div id="batchDrawerBatchId" class="fw-semibold small text-white fm-tabular-nums">—</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Received Date</div>
+            <div id="batchDrawerReceivedDate" class="fw-semibold small text-white fm-tabular-nums">—</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Manufacturing Date</div>
+            <div id="batchDrawerMfgDate" class="fw-semibold small text-white fm-tabular-nums">—</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Expiry Date</div>
+            <div id="batchDrawerExpiryDate" class="fw-semibold small text-white fm-tabular-nums">—</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Qty Received</div>
+            <div id="batchDrawerPurchased" class="fw-bold small text-white fm-tabular-nums">—</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Remaining Qty</div>
+            <div id="batchDrawerRemaining" class="fw-bold small text-success fm-tabular-nums">—</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h6 fw-bold text-white mb-2">Movements for this Batch</h3>
+      <div id="batchDrawerMovements" class="fm-detail-box mb-3 small"></div>
+      <div class="small text-muted">
+        Batches are immutable once received in the backend. Use <strong>Record Movement</strong> to adjust batch stock.
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Inventory Batch Modal -->
+  <div class="modal fade" id="batchFormModal" tabindex="-1" aria-labelledby="batchFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold text-white" id="batchFormModalLabel">Add Inventory Batch</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="batchForm" novalidate>
+          <div class="modal-body p-4">
+            <div id="batchFormError" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
+
+            <div class="alert fm-alert-glass-success py-2 px-3 small mb-3">
+              New inventory batches link to a Purchase Item, set remaining stock equal to Qty Received, and automatically record an <strong>IN</strong> stock movement.
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6" id="bfPurchaseOrderWrap">
+                <label for="bfPurchaseOrder" class="form-label small fw-semibold mb-1">Purchase Order <span class="text-danger">*</span></label>
+                <select id="bfPurchaseOrder" class="form-select"></select>
+              </div>
+              <div class="col-md-6" id="bfPurchaseItemWrap">
+                <label for="bfPurchaseItem" class="form-label small fw-semibold mb-1">Purchase Line Item <span class="text-danger">*</span></label>
+                <select id="bfPurchaseItem" class="form-select"></select>
+                <div id="bfPurchaseItemHint" class="form-text small"></div>
+              </div>
+              <div class="col-md-6 d-none" id="bfManualPurchaseItemWrap">
+                <label for="bfManualPurchaseItemId" class="form-label small fw-semibold mb-1">Purchase Item ID <span class="text-danger">*</span></label>
+                <input id="bfManualPurchaseItemId" type="number" min="1" step="1" class="form-control fm-tabular-nums" placeholder="Enter existing purchase_item_id">
+              </div>
+
+              <div class="col-md-6">
+                <label for="bfProduct" class="form-label small fw-semibold mb-1">Product <span class="text-danger">*</span></label>
+                <select id="bfProduct" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="bfBatchNumber" class="form-label small fw-semibold mb-1">Batch Number <span class="text-danger">*</span></label>
+                <input id="bfBatchNumber" type="text" class="form-control" placeholder="e.g. MILK-B205" required>
+              </div>
+
+              <div class="col-sm-4">
+                <label for="bfPurchasedQty" class="form-label small fw-semibold mb-1">Qty Received <span class="text-danger">*</span></label>
+                <input id="bfPurchasedQty" type="number" class="form-control fm-tabular-nums" min="1" step="1" required>
+              </div>
+              <div class="col-sm-4">
+                <label for="bfMfgDate" class="form-label small fw-semibold mb-1">Manufacturing Date <span class="text-danger">*</span></label>
+                <input id="bfMfgDate" type="date" class="form-control" required>
+              </div>
+              <div class="col-sm-4">
+                <label for="bfExpiryDate" class="form-label small fw-semibold mb-1">Expiry Date <span class="text-danger">*</span></label>
+                <input id="bfExpiryDate" type="date" class="form-control" required>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button id="batchFormSaveBtn" type="submit" class="btn btn-fm-primary">Save Batch</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Stock Movement Modal -->
+  <div class="modal fade" id="movFormModal" tabindex="-1" aria-labelledby="movFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold text-white" id="movFormModalLabel">Record Stock Movement</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="movForm" novalidate>
+          <div class="modal-body p-4">
+            <div id="movFormError" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
+
+            <div class="mb-3">
+              <label for="mfProduct" class="form-label small fw-semibold mb-1">Product <span class="text-danger">*</span></label>
+              <select id="mfProduct" class="form-select" required></select>
+            </div>
+            <div class="mb-3">
+              <label for="mfBatch" class="form-label small fw-semibold mb-1">Batch <span class="text-danger">*</span></label>
+              <select id="mfBatch" class="form-select" required></select>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-7">
+                <label for="mfType" class="form-label small fw-semibold mb-1">Movement Type <span class="text-danger">*</span></label>
+                <select id="mfType" class="form-select">
+                  <option value="IN">IN (Add Stock to Batch)</option>
+                  <option value="OUT">OUT (Deduct Stock from Batch)</option>
+                  <option value="ADJUSTMENT">ADJUSTMENT (Deduct Only — Write-Off / Audit)</option>
+                </select>
+              </div>
+              <div class="col-5">
+                <label for="mfQty" class="form-label small fw-semibold mb-1">Quantity <span class="text-danger">*</span></label>
+                <input id="mfQty" type="number" class="form-control fm-tabular-nums" min="1" step="1" value="1" required>
+              </div>
+            </div>
+            <div id="mfAdjustmentNotice" class="alert alert-warning py-2 px-3 small d-none mb-3" role="status">
+              <strong>Deduction Only:</strong> In the current backend, <code>ADJUSTMENT</code> deducts quantity from the selected batch just like <code>OUT</code> (it cannot add stock). Choose <strong>IN</strong> to increase batch stock.
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="mfRefType" class="form-label small fw-semibold mb-1">Reference Type</label>
+                <select id="mfRefType" class="form-select">
+                  <option value="Manual">Manual</option>
+                  <option value="Purchase">Purchase</option>
+                  <option value="Order">Order</option>
+                  <option value="Expiry Audit">Expiry Audit</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label for="mfRefId" class="form-label small fw-semibold mb-1">Reference ID (Optional #)</label>
+                <input id="mfRefId" type="number" min="1" step="1" class="form-control fm-tabular-nums" placeholder="Optional numeric ID">
+              </div>
+            </div>
+            <div class="mb-0">
+              <label for="mfNotes" class="form-label small fw-semibold mb-1">Notes</label>
+              <textarea id="mfNotes" class="form-control" rows="2" placeholder="Optional reason or note..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button id="movFormSaveBtn" type="submit" class="btn btn-fm-primary">Record Movement</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

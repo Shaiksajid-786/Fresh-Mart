@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics | Fresh Mart Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appShell" class="fm-app-shell" data-active-page="reports" data-page-title="Reports &amp; Analytics">
+    <main id="appMainContent" class="fm-main-content">
+      <div id="repPrintableArea">
+        <!-- Header & Actions -->
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+          <div>
+            <h2 class="h5 fw-bold text-white mb-0">Reports &amp; Store Analytics</h2>
+            <p id="repActiveRangeSummary" class="small text-muted mb-0">Loading live store analytics...</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2 rep-no-print">
+            <button id="repRefreshBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+              <i data-lucide="refresh-cw" class="fm-icon" aria-hidden="true"></i>
+              <span>Refresh</span>
+            </button>
+            <button id="repExportActiveCsvBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+              <i data-lucide="download" class="fm-icon" aria-hidden="true"></i>
+              <span>Export Current CSV</span>
+            </button>
+            <button id="repPrintBtn" type="button" class="btn btn-fm-primary btn-sm d-inline-flex align-items-center gap-1">
+              <i data-lucide="printer" class="fm-icon" aria-hidden="true"></i>
+              <span>Print Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Filters Bar -->
+        <div class="fm-card mb-3 rep-no-print">
+          <div class="p-3">
+            <search>
+              <div class="row g-2 align-items-end">
+                <div class="col-sm-6 col-lg-2">
+                  <label for="repPeriodFilter" class="form-label small fw-semibold mb-1">Period</label>
+                  <select id="repPeriodFilter" class="form-select form-select-sm">
+                    <option value="all" selected>All Available</option>
+                    <option value="daily">Today</option>
+                    <option value="weekly">Last 7 Days</option>
+                    <option value="monthly">This Month</option>
+                    <option value="yearly">This Year</option>
+                    <option value="custom">Custom Range</option>
+                  </select>
+                </div>
+
+                <div class="col-sm-6 col-lg-2">
+                  <label for="repStartDate" class="form-label small fw-semibold mb-1">From Date</label>
+                  <input id="repStartDate" type="date" class="form-control form-control-sm">
+                </div>
+
+                <div class="col-sm-6 col-lg-2">
+                  <label for="repEndDate" class="form-label small fw-semibold mb-1">To Date</label>
+                  <input id="repEndDate" type="date" class="form-control form-control-sm">
+                </div>
+
+                <div class="col-sm-6 col-lg-2">
+                  <label for="repCategoryFilter" class="form-label small fw-semibold mb-1">Category</label>
+                  <select id="repCategoryFilter" class="form-select form-select-sm">
+                    <option value="">All Categories</option>
+                  </select>
+                </div>
+
+                <div class="col-sm-8 col-lg-2">
+                  <label for="repReportTypeSelect" class="form-label small fw-semibold mb-1">Report Section</label>
+                  <select id="repReportTypeSelect" class="form-select form-select-sm">
+                    <option value="sales">Sales Reports</option>
+                    <option value="products">Product Performance</option>
+                    <option value="inventory">Inventory Reports</option>
+                    <option value="purchases">Purchase Reports</option>
+                    <option value="customers">Customer Reports</option>
+                  </select>
+                </div>
+
+                <div class="col-sm-4 col-lg-2 d-flex justify-content-lg-end">
+                  <button id="repResetFiltersBtn" type="button" class="btn btn-fm-outline btn-sm w-100">
+                    Reset Filters
+                  </button>
+                </div>
+              </div>
+            </search>
+          </div>
+        </div>
+
+        <!-- 1. Reports Dashboard KPIs (6 Cards) -->
+        <section aria-label="Reports KPI Summary" class="mb-3">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-6 g-3">
+            <div class="col">
+              <div class="fm-kpi-card">
+                <div class="d-flex align-items-start justify-content-between">
+                  <div>
+                    <div class="fm-kpi-label">Total Sales</div>
+                    <div id="repKpiSales" class="fm-kpi-value fm-tabular-nums" style="font-size: 1.25rem;">₹0.00</div>
+                    <div id="repKpiSalesMeta" class="fm-kpi-meta">Non-cancelled orders</div>
+                  </div>
+                  <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                    <i data-lucide="indian-rupee" class="fm-icon"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="fm-kpi-card">
+                <div class="d-flex align-items-start justify-content-between">
+                  <div>
+                    <div class="fm-kpi-label">Total Orders</div>
+                    <div id="repKpiOrders" class="fm-kpi-value fm-tabular-nums">0</div>
+                    <div id="repKpiOrdersMeta" class="fm-kpi-meta">Matching period</div>
+                  </div>
+                  <span class="fm-kpi-icon fm-kpi-icon--teal" aria-hidden="true">
+                    <i data-lucide="shopping-cart" class="fm-icon"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="fm-kpi-card">
+                <div class="d-flex align-items-start justify-content-between">
+                  <div>
+                    <div class="fm-kpi-label">Products Sold</div>
+                    <div id="repKpiUnitsSold" class="fm-kpi-value fm-tabular-nums">0</div>
+                    <div class="fm-kpi-meta">Units billed</div>
+                  </div>
+                  <span class="fm-kpi-icon fm-kpi-icon--lime" aria-hidden="true">
+                    <i data-lucide="package-check" class="fm-icon"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="fm-kpi-card">
+                <div class="d-flex align-items-start justify-content-between">
+                  <div>
+                    <div class="fm-kpi-label">Avg Order Value</div>
+                    <div id="repKpiAov" class="fm-kpi-value fm-tabular-nums" style="font-size: 1.25rem;">₹0.00</div>
+                    <div class="fm-kpi-meta">Per active order</div>
+                  </div>
+                  <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                    <i data-lucide="trending-up" class="fm-icon"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="fm-kpi-card">
+                <div class="d-flex align-items-start justify-content-between">
+                  <div>
+                    <div class="fm-kpi-label">Total Purchases</div>
+                    <div id="repKpiPurchases" class="fm-kpi-value fm-tabular-nums" style="font-size: 1.25rem;">₹0.00</div>
+                    <div id="repKpiPurchasesMeta" class="fm-kpi-meta">Supplier POs</div>
+                  </div>
+                  <span class="fm-kpi-icon fm-kpi-icon--amber" aria-hidden="true">
+                    <i data-lucide="shopping-bag" class="fm-icon"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="fm-kpi-card">
+                <div class="d-flex align-items-start justify-content-between">
+                  <div>
+                    <div class="fm-kpi-label">Est. Gross Profit</div>
+                    <div id="repKpiGrossProfit" class="fm-kpi-value fm-tabular-nums" style="font-size: 1.25rem;">₹0.00</div>
+                    <div id="repKpiProfitMeta" class="fm-kpi-meta">Est. margin on COGS</div>
+                  </div>
+                  <span class="fm-kpi-icon fm-kpi-icon--lime" aria-hidden="true">
+                    <i data-lucide="wallet" class="fm-icon"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="small text-muted mt-2 d-flex align-items-center gap-1">
+            <i data-lucide="info" class="fm-icon text-success" aria-hidden="true"></i>
+            <span>
+              <strong>Note:</strong> Estimated Gross Profit is calculated from live order item subtotals minus catalog <code>cost_price</code> and order discounts (excludes tax and store overhead). Live CSV export and browser Print are supported (no server-side Excel/PDF export).
+            </span>
+          </div>
+        </section>
+
+        <!-- Report Section Tabs -->
+        <div class="mb-3 rep-no-print">
+          <div class="fm-module-tabs flex-wrap" role="tablist" aria-label="Analytics Report Sections">
+            <button id="repTabBtnSales" type="button" class="fm-module-tab active" role="tab" aria-selected="true" data-rep-tab="sales">
+              <i data-lucide="bar-chart-3" class="fm-icon" aria-hidden="true"></i>
+              <span>Sales</span>
+            </button>
+            <button id="repTabBtnProducts" type="button" class="fm-module-tab" role="tab" aria-selected="false" data-rep-tab="products">
+              <i data-lucide="package" class="fm-icon" aria-hidden="true"></i>
+              <span>Products</span>
+            </button>
+            <button id="repTabBtnInventory" type="button" class="fm-module-tab" role="tab" aria-selected="false" data-rep-tab="inventory">
+              <i data-lucide="boxes" class="fm-icon" aria-hidden="true"></i>
+              <span>Inventory</span>
+            </button>
+            <button id="repTabBtnPurchases" type="button" class="fm-module-tab" role="tab" aria-selected="false" data-rep-tab="purchases">
+              <i data-lucide="shopping-bag" class="fm-icon" aria-hidden="true"></i>
+              <span>Purchases</span>
+            </button>
+            <button id="repTabBtnCustomers" type="button" class="fm-module-tab" role="tab" aria-selected="false" data-rep-tab="customers">
+              <i data-lucide="users" class="fm-icon" aria-hidden="true"></i>
+              <span>Customers</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTION A: SALES REPORTS -->
+        <section id="repPanelSales" aria-label="Sales Reports">
+          <div class="row g-3 mb-3">
+            <div class="col-lg-8">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <div>
+                    <h3 class="fm-card-title">Sales Overview &amp; Revenue Trend</h3>
+                    <div id="repSalesChartSubtitle" class="small text-muted">Daily sales trend for selected filters</div>
+                  </div>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="fm-chart-stat-pill">Peak: <strong id="repSalesPeakVal" class="text-white fm-tabular-nums">₹0.00</strong></span>
+                    <span class="fm-chart-stat-pill">Avg/Day: <strong id="repSalesAvgVal" class="text-white fm-tabular-nums">₹0.00</strong></span>
+                  </div>
+                </div>
+                <div class="p-3">
+                  <div id="repSalesChartWrap" class="fm-chart-wrap">
+                    <div id="repSalesChartTooltip" class="fm-chart-tooltip" role="status" aria-live="polite"></div>
+                    <svg id="repSalesTrendSvg" class="fm-chart-svg" viewBox="0 0 680 230" aria-label="Sales trend line chart"></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Sales by Category</h3>
+                </div>
+                <div class="p-3">
+                  <svg id="repCatSalesSvg" class="w-100" viewBox="0 0 360 230" style="height: 230px;" aria-label="Sales by category bar chart"></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Sales by Payment Method</h3>
+                </div>
+                <div class="p-3 d-flex flex-column flex-sm-row align-items-center gap-3">
+                  <svg id="repPayMethodSvg" viewBox="0 0 180 180" style="width: 170px; height: 170px; flex-shrink: 0;" aria-label="Payment method distribution chart"></svg>
+                  <div id="repPayMethodLegend" class="w-100 small"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Orders by Status</h3>
+                </div>
+                <div class="p-3 d-flex flex-column flex-sm-row align-items-center gap-3">
+                  <svg id="repOrderStatusSvg" viewBox="0 0 180 180" style="width: 170px; height: 170px; flex-shrink: 0;" aria-label="Order status distribution chart"></svg>
+                  <div id="repOrderStatusLegend" class="w-100 small"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Best-Selling Products Table (Sales Tab) -->
+          <div class="fm-card">
+            <div class="fm-card-header">
+              <div>
+                <h3 class="fm-card-title">Best-Selling Products (Filtered Period)</h3>
+                <div id="repSalesBestMeta" class="small text-muted">Top revenue-generating items</div>
+              </div>
+              <button id="exportSalesCsvBtn" type="button" class="btn btn-fm-outline btn-sm rep-no-print d-inline-flex align-items-center gap-1">
+                <i data-lucide="download" class="fm-icon" aria-hidden="true"></i>
+                <span>Export Sales CSV</span>
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table fm-table mb-0">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th class="text-center">Units Sold</th>
+                    <th class="text-end">Revenue</th>
+                    <th class="text-end">Est. Gross Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="repSalesBestBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION B: PRODUCT PERFORMANCE REPORTS -->
+        <section id="repPanelProducts" aria-label="Product Performance Reports" class="d-none">
+          <div class="row g-3 mb-3">
+            <div class="col-lg-7">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Product Revenue Comparison</h3>
+                </div>
+                <div class="p-3">
+                  <svg id="repProductBarSvg" class="w-100" viewBox="0 0 540 240" style="height: 240px;" aria-label="Product performance bar chart"></svg>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Top vs Least Selling Highlights</h3>
+                </div>
+                <div id="repProductHighlights" class="p-3 small"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fm-card">
+            <div class="fm-card-header flex-wrap gap-2">
+              <div>
+                <h3 class="fm-card-title">Product-Wise Sales &amp; Category Performance</h3>
+                <div id="repProdTableMeta" class="small text-muted">Product performance report</div>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2 rep-no-print">
+                <input id="repProdSearchInput" type="search" class="form-control form-control-sm" style="width: 210px;" placeholder="Search product or SKU...">
+                <select id="repProdSortSelect" class="form-select form-select-sm" style="width: 190px;">
+                  <option value="revenue_desc">Revenue (High–Low)</option>
+                  <option value="revenue_asc">Revenue (Low–High)</option>
+                  <option value="qty_desc">Quantity Sold (High–Low)</option>
+                  <option value="qty_asc">Quantity Sold (Low–High)</option>
+                  <option value="name_asc">Name (A–Z)</option>
+                </select>
+                <button id="exportProductsCsvBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+                  <i data-lucide="download" class="fm-icon" aria-hidden="true"></i>
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table fm-table mb-0">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th class="text-center">Qty Sold</th>
+                    <th class="text-end">Revenue</th>
+                    <th class="text-end">Est. Profit</th>
+                    <th>Performance</th>
+                  </tr>
+                </thead>
+                <tbody id="repProdTableBody"></tbody>
+              </table>
+            </div>
+            <div id="repProdPaginationBar" class="p-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 d-none rep-no-print">
+              <span id="repProdPageSummary" class="small text-muted">Page 1 of 1</span>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Product performance pagination">
+                <button id="repProdPrevBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+                <button id="repProdNextBtn" type="button" class="btn btn-outline-secondary">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION C: INVENTORY REPORTS -->
+        <section id="repPanelInventory" aria-label="Inventory Reports" class="d-none">
+          <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 mb-3">
+            <div class="col">
+              <div class="fm-pos-billing-summary text-center h-100">
+                <div class="small text-muted">Est. Stock Value</div>
+                <div id="repInvTotalVal" class="fs-6 fw-bold text-success fm-tabular-nums">₹0.00</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="fm-pos-billing-summary text-center h-100">
+                <div class="small text-muted">Total Stock Qty</div>
+                <div id="repInvTotalQty" class="fs-5 fw-bold text-white fm-tabular-nums">0</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="fm-pos-billing-summary text-center h-100">
+                <div class="small text-muted">Low-Stock Items</div>
+                <div id="repInvLowCount" class="fs-5 fw-bold fm-tabular-nums" style="color: var(--fm-harvest-400);">0</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="fm-pos-billing-summary text-center h-100">
+                <div class="small text-muted">Out of Stock</div>
+                <div id="repInvOutCount" class="fs-5 fw-bold fm-tabular-nums text-danger">0</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="fm-pos-billing-summary text-center h-100">
+                <div class="small text-muted">Expiring (≤30d)</div>
+                <div id="repInvExpiringCount" class="fs-5 fw-bold fm-tabular-nums" style="color: var(--fm-harvest-400);">0</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="fm-pos-billing-summary text-center h-100">
+                <div class="small text-muted">Expired Batches</div>
+                <div id="repInvExpiredCount" class="fs-5 fw-bold fm-tabular-nums text-danger">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-lg-7">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Est. Valuation by Category</h3>
+                </div>
+                <div class="p-3">
+                  <svg id="repInvCategorySvg" class="w-100" viewBox="0 0 540 230" style="height: 230px;" aria-label="Inventory valuation by category chart"></svg>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Stock Movement Summary (IN / OUT)</h3>
+                </div>
+                <div id="repInvMovementsSummary" class="p-3 small"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fm-card">
+            <div class="fm-card-header flex-wrap gap-2">
+              <div>
+                <h3 class="fm-card-title">Current Stock &amp; Valuation Breakdown</h3>
+                <div id="repInvTableMeta" class="small text-muted">Inventory report</div>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2 rep-no-print">
+                <input id="repInvSearchInput" type="search" class="form-control form-control-sm" style="width: 210px;" placeholder="Search SKU or product...">
+                <select id="repInvSortSelect" class="form-select form-select-sm" style="width: 185px;">
+                  <option value="val_desc">Valuation (High–Low)</option>
+                  <option value="stock_asc">Stock Qty (Low–High)</option>
+                  <option value="stock_desc">Stock Qty (High–Low)</option>
+                  <option value="name_asc">Name (A–Z)</option>
+                </select>
+                <button id="exportInventoryCsvBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+                  <i data-lucide="download" class="fm-icon" aria-hidden="true"></i>
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table fm-table mb-0">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th class="text-center">Batches</th>
+                    <th class="text-center">Stock Qty</th>
+                    <th class="text-end">Est. Value (Catalog Cost)</th>
+                    <th>Stock Status</th>
+                  </tr>
+                </thead>
+                <tbody id="repInvTableBody"></tbody>
+              </table>
+            </div>
+            <div id="repInvPaginationBar" class="p-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 d-none rep-no-print">
+              <span id="repInvPageSummary" class="small text-muted">Page 1 of 1</span>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Inventory report pagination">
+                <button id="repInvPrevBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+                <button id="repInvNextBtn" type="button" class="btn btn-outline-secondary">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION D: PURCHASE REPORTS -->
+        <section id="repPanelPurchases" aria-label="Purchase Reports" class="d-none">
+          <div class="row g-3 mb-3">
+            <div class="col-lg-5">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Purchase Orders by Status</h3>
+                </div>
+                <div class="p-3 d-flex flex-column flex-sm-row align-items-center gap-3">
+                  <svg id="repPurchaseStatusSvg" viewBox="0 0 180 180" style="width: 170px; height: 170px; flex-shrink: 0;" aria-label="Purchase status chart"></svg>
+                  <div id="repPurchaseStatusLegend" class="w-100 small"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Supplier-Wise Purchase Value</h3>
+                </div>
+                <div class="p-3">
+                  <svg id="repSupplierPurSvg" class="w-100" viewBox="0 0 540 210" style="height: 210px;" aria-label="Supplier purchase value chart"></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fm-card mb-3">
+            <div class="fm-card-header">
+              <h3 class="fm-card-title">Monthly Purchase Trend</h3>
+            </div>
+            <div class="p-3">
+              <svg id="repPurchaseTrendSvg" class="w-100" viewBox="0 0 680 190" style="height: 190px;" aria-label="Monthly purchase trend chart"></svg>
+            </div>
+          </div>
+
+          <div class="fm-card">
+            <div class="fm-card-header flex-wrap gap-2">
+              <div>
+                <h3 class="fm-card-title">Purchase Transactions</h3>
+                <div id="repPurTableMeta" class="small text-muted">Filtered purchase orders</div>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2 rep-no-print">
+                <input id="repPurSearchInput" type="search" class="form-control form-control-sm" style="width: 210px;" placeholder="Search PO # or supplier...">
+                <select id="repPurSortSelect" class="form-select form-select-sm" style="width: 185px;">
+                  <option value="date_desc">Date (Newest)</option>
+                  <option value="amount_desc">Amount (High–Low)</option>
+                  <option value="amount_asc">Amount (Low–High)</option>
+                </select>
+                <button id="exportPurchasesCsvBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+                  <i data-lucide="download" class="fm-icon" aria-hidden="true"></i>
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table fm-table mb-0">
+                <thead>
+                  <tr>
+                    <th>PO Number</th>
+                    <th>Supplier</th>
+                    <th>Purchase Date</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th class="text-end">Total Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="repPurTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION E: CUSTOMER REPORTS -->
+        <section id="repPanelCustomers" aria-label="Customer Reports" class="d-none">
+          <div class="row g-3 mb-3">
+            <div class="col-lg-7">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Top Customers by Spending</h3>
+                </div>
+                <div class="p-3">
+                  <svg id="repCustomerBarSvg" class="w-100" viewBox="0 0 540 230" style="height: 230px;" aria-label="Top customers spending chart"></svg>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="fm-card h-100">
+                <div class="fm-card-header">
+                  <h3 class="fm-card-title">Customer Cohort Summary</h3>
+                </div>
+                <div id="repCustomerCohortBox" class="p-3 small"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fm-card">
+            <div class="fm-card-header flex-wrap gap-2">
+              <div>
+                <h3 class="fm-card-title">Customer-Wise Orders &amp; Spending</h3>
+                <div id="repCustTableMeta" class="small text-muted">Customer analytics report</div>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2 rep-no-print">
+                <input id="repCustSearchInput" type="search" class="form-control form-control-sm" style="width: 210px;" placeholder="Search customer ID or name...">
+                <select id="repCustSortSelect" class="form-select form-select-sm" style="width: 195px;">
+                  <option value="spend_desc">Spending (High–Low)</option>
+                  <option value="orders_desc">Order Count (High–Low)</option>
+                  <option value="aov_desc">Avg Order Value (High–Low)</option>
+                  <option value="name_asc">Name (A–Z)</option>
+                </select>
+                <button id="exportCustomersCsvBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+                  <i data-lucide="download" class="fm-icon" aria-hidden="true"></i>
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table fm-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th class="text-center">Orders</th>
+                    <th class="text-end">Total Spend</th>
+                    <th class="text-end">Avg Order Value</th>
+                  </tr>
+                </thead>
+                <tbody id="repCustTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

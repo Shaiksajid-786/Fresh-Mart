@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suppliers | Fresh Mart Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appShell" class="fm-app-shell" data-active-page="suppliers" data-page-title="Suppliers">
+    <main id="appMainContent" class="fm-main-content">
+      <!-- 1. Supplier Dashboard KPIs (5 Cards) -->
+      <section aria-label="Supplier Dashboard Metrics" class="mb-4">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-3">
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Suppliers</div>
+                  <div id="supKpiTotal" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Registered vendors</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                  <i data-lucide="truck" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Active Suppliers</div>
+                  <div id="supKpiActive" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Available for POs</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--lime" aria-hidden="true">
+                  <i data-lucide="check-circle-2" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Inactive Suppliers</div>
+                  <div id="supKpiInactive" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Paused / standby</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--amber" aria-hidden="true">
+                  <i data-lucide="pause-circle" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Purchase Orders</div>
+                  <div id="supKpiOrders" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div id="supKpiOrdersMeta" class="fm-kpi-meta">Across all vendors</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--teal" aria-hidden="true">
+                  <i data-lucide="shopping-bag" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Purchase Value</div>
+                  <div id="supKpiValue" class="fm-kpi-value fm-tabular-nums" style="font-size: 1.28rem;">₹0.00</div>
+                  <div id="supKpiValueMeta" class="fm-kpi-meta">Excl. cancelled POs</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                  <i data-lucide="indian-rupee" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Header, View Switcher & Add CTA -->
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+        <div>
+          <h2 class="h5 fw-bold text-white mb-0">Supplier Directory</h2>
+          <p class="small text-muted mb-0">Manage grocery vendors, contact locations, active status, and purchase records.</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="fm-module-tabs" role="group" aria-label="Directory view mode">
+            <button id="supViewTableBtn" type="button" class="fm-module-tab active" data-view-mode="table">
+              <i data-lucide="table-2" class="fm-icon" aria-hidden="true"></i>
+              <span>Table</span>
+            </button>
+            <button id="supViewCardsBtn" type="button" class="fm-module-tab" data-view-mode="cards">
+              <i data-lucide="layout-grid" class="fm-icon" aria-hidden="true"></i>
+              <span>Cards</span>
+            </button>
+          </div>
+          <button id="openCreateSupplierBtn" type="button" class="btn btn-fm-primary btn-sm d-inline-flex align-items-center gap-1">
+            <i data-lucide="plus" class="fm-icon" aria-hidden="true"></i>
+            <span>Add Supplier</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search, Status Filter & Sort -->
+      <div class="fm-card mb-3">
+        <div class="p-3">
+          <search>
+            <div class="row g-2 align-items-end">
+              <div class="col-md-5 col-lg-4">
+                <label for="supSearchInput" class="form-label small fw-semibold mb-1">Search Suppliers</label>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">
+                    <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                  </span>
+                  <input
+                    id="supSearchInput"
+                    type="search"
+                    class="form-control"
+                    placeholder="Supplier name, ID (SUP-001), phone, city..."
+                  >
+                </div>
+              </div>
+
+              <div class="col-sm-4 col-md-2">
+                <label for="supStatusFilter" class="form-label small fw-semibold mb-1">Status</label>
+                <select id="supStatusFilter" class="form-select form-select-sm">
+                  <option value="">All Status</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <div class="col-sm-4 col-md-3 col-lg-2">
+                <label for="supCityFilter" class="form-label small fw-semibold mb-1">City</label>
+                <select id="supCityFilter" class="form-select form-select-sm">
+                  <option value="">All Cities</option>
+                </select>
+              </div>
+
+              <div class="col-sm-4 col-md-3 col-lg-2">
+                <label for="supSortSelect" class="form-label small fw-semibold mb-1">Sort By</label>
+                <select id="supSortSelect" class="form-select form-select-sm">
+                  <option value="id_asc">Supplier ID (Asc)</option>
+                  <option value="name_asc">Name (A–Z)</option>
+                  <option value="name_desc">Name (Z–A)</option>
+                  <option value="orders_desc">Purchase Orders (High–Low)</option>
+                  <option value="value_desc">Purchase Value (High–Low)</option>
+                </select>
+              </div>
+
+              <div class="col-lg-2 d-flex justify-content-lg-end">
+                <button id="supResetFiltersBtn" type="button" class="btn btn-fm-outline btn-sm w-100">
+                  Reset Filters
+                </button>
+              </div>
+            </div>
+          </search>
+        </div>
+      </div>
+
+      <!-- Supplier Directory Container (Table + Cards) -->
+      <div class="fm-card">
+        <div class="fm-card-header">
+          <div>
+            <h3 class="fm-card-title">Registered Suppliers</h3>
+            <div id="supDirectoryMeta" class="small text-muted">Loading suppliers...</div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <label for="supPageSizeSelect" class="small text-muted mb-0">Rows:</label>
+            <select id="supPageSizeSelect" class="form-select form-select-sm" style="width: 74px;">
+              <option value="6" selected>6</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table View -->
+        <div id="supTableWrap" class="table-responsive">
+          <table class="table fm-table mb-0">
+            <thead>
+              <tr>
+                <th>Supplier ID</th>
+                <th>Supplier Name</th>
+                <th>Contact Person</th>
+                <th>Phone &amp; Email</th>
+                <th>Address</th>
+                <th>State &amp; Pincode</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="supTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Cards View -->
+        <div id="supCardsWrap" class="p-3 d-none">
+          <div id="supCardsGrid" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3"></div>
+        </div>
+
+        <!-- Pagination Bar -->
+        <div id="supPaginationBar" class="p-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span id="supPageSummary" class="small text-muted">Page 1 of 1</span>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Supplier pagination">
+            <button id="supPrevPageBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+            <button id="supNextPageBtn" type="button" class="btn btn-outline-secondary">Next</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Supplier Details & Performance Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="supDetailDrawer" aria-labelledby="supDrawerName" style="width: min(580px, 100vw);">
+    <div class="offcanvas-header border-bottom">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span id="supDrawerCode" class="badge fm-badge-lime">SUP</span>
+          <span id="supDrawerStatus"></span>
+        </div>
+        <h2 class="offcanvas-title h5 fw-bold text-white mb-0" id="supDrawerName">Supplier Name</h2>
+        <div id="supDrawerCity" class="small text-muted"></div>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body">
+      <!-- Performance Indicators -->
+      <h3 class="h6 fw-bold text-white mb-2">Supplier Performance</h3>
+      <div class="row g-2 mb-3">
+        <div class="col-6 col-sm-3">
+          <div class="fm-pos-billing-summary text-center h-100">
+            <div class="small text-muted">Purchase Orders</div>
+            <div id="supDrawerOrdersCount" class="fs-5 fw-bold fm-tabular-nums text-white">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4">
+          <div class="fm-pos-billing-summary text-center h-100">
+            <div class="small text-muted">Total Value</div>
+            <div id="supDrawerTotalValue" class="fs-6 fw-bold fm-tabular-nums text-success">₹0.00</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-5">
+          <div class="fm-pos-billing-summary text-center h-100">
+            <div class="small text-muted">Average Order</div>
+            <div id="supDrawerAvgValue" class="fs-6 fw-bold fm-tabular-nums text-white">₹0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact, Address & GST Information -->
+      <div class="fm-detail-box mb-3 small">
+        <div class="row g-2">
+          <div class="col-sm-6">
+            <div class="fw-bold text-white mb-1">Contact Information</div>
+            <div><span class="text-muted">Contact:</span> <span id="supDrawerContact" class="text-white">—</span></div>
+            <div><span class="text-muted">Phone:</span> <span id="supDrawerPhone" class="text-white fm-tabular-nums">—</span></div>
+            <div class="text-break"><span class="text-muted">Email:</span> <span id="supDrawerEmail" class="text-white">—</span></div>
+          </div>
+          <div class="col-sm-6">
+            <div class="fw-bold text-white mb-1">Address &amp; Location</div>
+            <div><span class="text-muted">Address:</span> <span id="supDrawerAddress" class="text-white">—</span></div>
+            <div><span class="text-muted">City &amp; State:</span> <span id="supDrawerAddressCity" class="text-white">—</span></div>
+            <div><span class="text-muted">Pincode:</span> <span id="supDrawerPincode" class="text-white fm-tabular-nums">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Most Recently Supplied Products -->
+      <h3 class="h6 fw-bold text-white mb-2">Most Recently Supplied Products</h3>
+      <div class="table-responsive fm-detail-box p-0 overflow-hidden mb-3">
+        <table class="table table-sm fm-table mb-0">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th class="text-center">Last Qty</th>
+              <th class="text-end">Unit Cost</th>
+              <th class="text-end">Last Supplied</th>
+            </tr>
+          </thead>
+          <tbody id="supDrawerProductsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Purchase Order History -->
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h3 class="h6 fw-bold text-white mb-0">Purchase Order History</h3>
+        <span id="supDrawerLastOrder" class="small text-muted"></span>
+      </div>
+      <div class="table-responsive fm-detail-box p-0 overflow-hidden mb-3">
+        <table class="table table-sm fm-table mb-0">
+          <thead>
+            <tr>
+              <th>PO Number</th>
+              <th>Date</th>
+              <th class="text-end">Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="supDrawerHistoryBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Recent Transactions -->
+      <h3 class="h6 fw-bold text-white mb-2">Purchase Notes &amp; Activity</h3>
+      <div id="supDrawerTransactions" class="fm-detail-box mb-3 small"></div>
+
+      <!-- Actions -->
+      <div class="d-flex flex-wrap gap-2">
+        <button id="supDrawerEditBtn" type="button" class="btn btn-fm-primary flex-grow-1 d-inline-flex align-items-center justify-content-center gap-1">
+          <i data-lucide="pencil" class="fm-icon" aria-hidden="true"></i>
+          <span>Edit Supplier</span>
+        </button>
+        <button id="supDrawerToggleBtn" type="button" class="btn btn-fm-outline d-inline-flex align-items-center justify-content-center gap-1">
+          <i data-lucide="power" class="fm-icon" aria-hidden="true"></i>
+          <span id="supDrawerToggleLabel">Deactivate</span>
+        </button>
+        <button id="supDrawerDeleteBtn" type="button" class="btn btn-outline-danger d-inline-flex align-items-center justify-content-center gap-1">
+          <i data-lucide="trash-2" class="fm-icon" aria-hidden="true"></i>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Supplier Modal -->
+  <div class="modal fade" id="supFormModal" tabindex="-1" aria-labelledby="supFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold text-white" id="supFormModalLabel">Add Supplier</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="supForm" novalidate>
+          <div class="modal-body p-4">
+            <div id="supFormError" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
+
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <label for="sfCode" class="form-label small fw-semibold mb-1">Supplier ID <span class="text-danger">*</span></label>
+                <input id="sfCode" type="text" class="form-control" placeholder="SUP-009" required>
+              </div>
+              <div class="col-sm-8">
+                <label for="sfName" class="form-label small fw-semibold mb-1">Supplier Name <span class="text-danger">*</span></label>
+                <input id="sfName" type="text" class="form-control" placeholder="e.g. Sahyadri Organic Farms" required>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="sfContact" class="form-label small fw-semibold mb-1">Contact Person</label>
+                <input id="sfContact" type="text" class="form-control" placeholder="e.g. Madhavan Nair">
+              </div>
+              <div class="col-sm-6">
+                <label for="sfPhone" class="form-label small fw-semibold mb-1">Phone Number <span class="text-danger">*</span></label>
+                <input id="sfPhone" type="tel" class="form-control fm-tabular-nums" placeholder="e.g. 9845098765" required>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="sfEmail" class="form-label small fw-semibold mb-1">Email</label>
+                <input id="sfEmail" type="email" class="form-control" placeholder="e.g. orders@supplier.in">
+              </div>
+              <div class="col-sm-6">
+                <label for="sfStatus" class="form-label small fw-semibold mb-1">Supplier Status</label>
+                <select id="sfStatus" class="form-select">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label for="sfAddress" class="form-label small fw-semibold mb-1">Address</label>
+                <input id="sfAddress" type="text" class="form-control" placeholder="Street, industrial estate, or market yard">
+              </div>
+              <div class="col-sm-4">
+                <label for="sfCity" class="form-label small fw-semibold mb-1">City</label>
+                <input id="sfCity" type="text" class="form-control" placeholder="e.g. Bengaluru">
+              </div>
+              <div class="col-sm-4">
+                <label for="sfState" class="form-label small fw-semibold mb-1">State</label>
+                <input id="sfState" type="text" class="form-control" placeholder="e.g. Karnataka">
+              </div>
+              <div class="col-sm-4">
+                <label for="sfPincode" class="form-label small fw-semibold mb-1">Pincode</label>
+                <input id="sfPincode" type="text" class="form-control fm-tabular-nums" placeholder="e.g. 560001" maxlength="10">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button id="supFormSaveBtn" type="submit" class="btn btn-fm-primary">Save Supplier</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/suppliers.js"></script>
+</body>
+</html>

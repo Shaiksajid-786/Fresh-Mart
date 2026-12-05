@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products &amp; Categories | Fresh Mart Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appShell" class="fm-app-shell" data-active-page="products" data-page-title="Products & Categories">
+    <main id="appMainContent" class="fm-main-content">
+      <!-- Statistics Summary -->
+      <section aria-label="Catalog Statistics" class="mb-4">
+        <div class="row g-3">
+          <div class="col-sm-6 col-xl-3">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Products</div>
+                  <div id="statTotalProducts" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Catalog SKUs</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                  <i data-lucide="package" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Active Products</div>
+                  <div id="statActiveProducts" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Available for POS</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--lime" aria-hidden="true">
+                  <i data-lucide="check-circle-2" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Categories</div>
+                  <div id="statTotalCategories" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Store departments</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--teal" aria-hidden="true">
+                  <i data-lucide="grid-2x2" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Low-Stock Products</div>
+                  <div id="statLowStockProducts" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div id="statLowStockMeta" class="fm-kpi-meta">Below 10 units</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--amber" aria-hidden="true">
+                  <i data-lucide="alert-triangle" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module Tabs & Primary Actions -->
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+        <div class="fm-module-tabs" role="tablist" aria-label="Catalog sections">
+          <button
+            id="tabBtnProducts"
+            type="button"
+            class="fm-module-tab active"
+            role="tab"
+            aria-selected="true"
+            data-tab-target="products"
+          >
+            <i data-lucide="package" class="fm-icon" aria-hidden="true"></i>
+            <span>Products</span>
+          </button>
+          <button
+            id="tabBtnCategories"
+            type="button"
+            class="fm-module-tab"
+            role="tab"
+            aria-selected="false"
+            data-tab-target="categories"
+          >
+            <i data-lucide="folder-tree" class="fm-icon" aria-hidden="true"></i>
+            <span>Categories</span>
+          </button>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button id="openAddCategoryBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+            <i data-lucide="folder-plus" class="fm-icon" aria-hidden="true"></i>
+            <span>Add Category</span>
+          </button>
+          <button id="openAddProductBtn" type="button" class="btn btn-fm-primary btn-sm d-inline-flex align-items-center gap-1">
+            <i data-lucide="plus" class="fm-icon" aria-hidden="true"></i>
+            <span>Add Product</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: PRODUCTS MANAGEMENT -->
+      <section id="tabProductsPanel" aria-label="Product Management">
+        <div class="fm-card mb-3">
+          <div class="p-3">
+            <search>
+              <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                  <label for="prodSearchInput" class="form-label small fw-semibold mb-1">Search Products</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text">
+                      <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                    </span>
+                    <input
+                      id="prodSearchInput"
+                      type="search"
+                      class="form-control"
+                      placeholder="Product name or SKU..."
+                    >
+                  </div>
+                </div>
+
+                <div class="col-sm-4 col-md-3">
+                  <label for="prodCategoryFilter" class="form-label small fw-semibold mb-1">Category</label>
+                  <select id="prodCategoryFilter" class="form-select form-select-sm">
+                    <option value="">All Categories</option>
+                  </select>
+                </div>
+
+                <div class="col-sm-4 col-md-2">
+                  <label for="prodBrandFilter" class="form-label small fw-semibold mb-1">Brand</label>
+                  <select id="prodBrandFilter" class="form-select form-select-sm">
+                    <option value="">All Brands</option>
+                  </select>
+                </div>
+
+                <div class="col-sm-4 col-md-3">
+                  <label for="prodSortSelect" class="form-label small fw-semibold mb-1">Sort By</label>
+                  <select id="prodSortSelect" class="form-select form-select-sm">
+                    <option value="name_asc">Name (A–Z)</option>
+                    <option value="name_desc">Name (Z–A)</option>
+                    <option value="price_asc">Price (Low–High)</option>
+                    <option value="price_desc">Price (High–Low)</option>
+                    <option value="stock_asc">Stock (Low–High)</option>
+                    <option value="stock_desc">Stock (High–Low)</option>
+                  </select>
+                </div>
+              </div>
+            </search>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 px-1">
+          <span id="prodResultsMeta" class="small fw-medium text-muted">Loading products...</span>
+          <div class="d-flex align-items-center gap-2">
+            <label for="prodPageSizeSelect" class="small text-muted mb-0">Per page:</label>
+            <select id="prodPageSizeSelect" class="form-select form-select-sm" style="width: 74px;">
+              <option value="6" selected>6</option>
+              <option value="9">9</option>
+              <option value="12">12</option>
+            </select>
+            <button id="prodResetFiltersBtn" type="button" class="btn btn-link btn-sm text-success text-decoration-none p-0 ms-2">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="prodGrid" class="row g-3 mb-3"></div>
+
+        <!-- Pagination -->
+        <div id="prodPaginationBar" class="fm-card p-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span id="prodPageSummary" class="small text-muted">Page 1 of 1</span>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Product pagination">
+            <button id="prodPrevPageBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+            <button id="prodNextPageBtn" type="button" class="btn btn-outline-secondary">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CATEGORIES MANAGEMENT -->
+      <section id="tabCategoriesPanel" class="d-none" aria-label="Category Management">
+        <div class="fm-card mb-3">
+          <div class="p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+            <search class="flex-grow-1" style="max-width: 380px;">
+              <label for="catSearchInput" class="visually-hidden">Search categories</label>
+              <div class="input-group input-group-sm">
+                <span class="input-group-text">
+                  <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                </span>
+                <input
+                  id="catSearchInput"
+                  type="search"
+                  class="form-control"
+                  placeholder="Search categories..."
+                >
+              </div>
+            </search>
+            <span id="catResultsMeta" class="small text-muted">Showing 0 categories</span>
+          </div>
+        </div>
+
+        <div id="catGrid" class="row g-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product Details Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="prodDetailDrawer" aria-labelledby="prodDrawerTitle" style="width: min(460px, 100vw);">
+    <div class="offcanvas-header border-bottom">
+      <div>
+        <span id="prodDrawerSku" class="badge fm-badge-lime mb-1">SKU</span>
+        <h2 class="offcanvas-title h5 fw-bold text-white" id="prodDrawerTitle">Product Details</h2>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="fm-pos-img-wrap mb-3">
+        <img id="prodDrawerImg" src="images/products/grocery-fallback.webp" alt="Product" class="fm-pos-img">
+      </div>
+
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <span id="prodDrawerCategory" class="badge fm-badge-neutral">Category</span>
+        <span id="prodDrawerStatus" class="badge fm-badge-lime">Active</span>
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Brand</div>
+            <div id="prodDrawerBrand" class="fw-semibold small text-white">—</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Unit &amp; Stock</div>
+            <div id="prodDrawerStock" class="fw-semibold small text-white fm-tabular-nums">—</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Cost Price</div>
+            <div id="prodDrawerCost" class="fw-bold small text-white fm-tabular-nums">—</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Selling Price</div>
+            <div id="prodDrawerPrice" class="fw-bold small text-success fm-tabular-nums">—</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="fm-detail-box">
+            <div class="small text-muted">Margin</div>
+            <div id="prodDrawerMargin" class="fw-bold small text-white fm-tabular-nums">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button id="prodDrawerEditBtn" type="button" class="btn btn-fm-primary flex-grow-1 d-inline-flex align-items-center justify-content-center gap-1">
+          <i data-lucide="pencil" class="fm-icon" aria-hidden="true"></i>
+          <span>Edit Product</span>
+        </button>
+        <button id="prodDrawerDeleteBtn" type="button" class="btn btn-outline-danger d-inline-flex align-items-center justify-content-center gap-1">
+          <i data-lucide="trash-2" class="fm-icon" aria-hidden="true"></i>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal fade" id="prodFormModal" tabindex="-1" aria-labelledby="prodFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold text-white" id="prodFormModalLabel">Add Product</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="prodForm" novalidate>
+          <div class="modal-body p-4">
+            <div id="prodFormError" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
+
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="pfName" class="form-label small fw-semibold mb-1">Product Name <span class="text-danger">*</span></label>
+                <input id="pfName" type="text" class="form-control" placeholder="e.g. Organic Red Apples 1kg" required>
+              </div>
+              <div class="col-md-4">
+                <label for="pfSku" class="form-label small fw-semibold mb-1">SKU <span class="text-danger">*</span></label>
+                <input id="pfSku" type="text" class="form-control" placeholder="e.g. FRV-109" required>
+              </div>
+
+              <div id="pfCategoryGroup" class="col-md-6">
+                <label for="pfCategory" class="form-label small fw-semibold mb-1">Category <span class="text-danger">*</span></label>
+                <select id="pfCategory" class="form-select" required></select>
+              </div>
+              <div id="pfCategoryReadOnlyGroup" class="col-md-6 d-none">
+                <label for="pfCategoryReadOnly" class="form-label small fw-semibold mb-1">Category (Read-only)</label>
+                <input id="pfCategoryReadOnly" type="text" class="form-control" readonly disabled>
+              </div>
+              <div class="col-md-6">
+                <label for="pfBrand" class="form-label small fw-semibold mb-1">Brand</label>
+                <input id="pfBrand" type="text" class="form-control" placeholder="e.g. Fresh Farm">
+              </div>
+
+              <div class="col-sm-4">
+                <label for="pfCost" class="form-label small fw-semibold mb-1">Cost Price (₹) <span class="text-danger">*</span></label>
+                <input id="pfCost" type="number" class="form-control fm-tabular-nums" min="0" step="0.01" required>
+              </div>
+              <div class="col-sm-4">
+                <label for="pfPrice" class="form-label small fw-semibold mb-1">Selling Price (₹) <span class="text-danger">*</span></label>
+                <input id="pfPrice" type="number" class="form-control fm-tabular-nums" min="0" step="0.01" required>
+              </div>
+              <div class="col-sm-4">
+                <label for="pfUnit" class="form-label small fw-semibold mb-1">Unit <span class="text-danger">*</span></label>
+                <input id="pfUnit" type="text" class="form-control" placeholder="kg, pack, ltr" required>
+              </div>
+
+              <div class="col-12 d-flex align-items-center gap-3 pt-1">
+                <img id="pfImagePreview" src="images/products/grocery-fallback.webp" alt="Preview" class="fm-product-thumb">
+                <div class="small text-muted">
+                  Product photograph is assigned automatically from local verified images by product name and category. Stock levels are managed through Inventory Batches.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button id="prodFormSaveBtn" type="submit" class="btn btn-fm-primary">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Category Modal -->
+  <div class="modal fade" id="catFormModal" tabindex="-1" aria-labelledby="catFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold text-white" id="catFormModalLabel">Add Category</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="catForm" novalidate>
+          <div class="modal-body p-4">
+            <div id="catFormError" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
+
+            <div class="mb-3">
+              <label for="cfName" class="form-label small fw-semibold mb-1">Category Name <span class="text-danger">*</span></label>
+              <input id="cfName" type="text" class="form-control" placeholder="e.g. Organic Spices" required>
+            </div>
+
+            <div id="cfIconGroup" class="mb-3 d-none">
+              <label for="cfIcon" class="form-label small fw-semibold mb-1">Category Icon</label>
+              <select id="cfIcon" class="form-select">
+                <option value="apple">Fruits &amp; Produce (Apple)</option>
+                <option value="milk">Dairy &amp; Chilled (Milk)</option>
+                <option value="croissant">Bakery (Croissant)</option>
+                <option value="beef">Meat &amp; Seafood (Protein)</option>
+                <option value="wheat">Grains &amp; Staples (Wheat)</option>
+                <option value="coffee">Beverages (Coffee)</option>
+                <option value="cookie">Snacks (Cookie)</option>
+                <option value="sparkles">Household (Sparkles)</option>
+                <option value="leaf">Organic / Wellness (Leaf)</option>
+                <option value="package">General Catalog (Package)</option>
+              </select>
+            </div>
+
+            <div class="mb-0">
+              <label for="cfDesc" class="form-label small fw-semibold mb-1">Description</label>
+              <textarea id="cfDesc" class="form-control" rows="3" placeholder="Brief summary of items in this category..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button id="catFormSaveBtn" type="submit" class="btn btn-fm-primary">Save Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/product-images.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

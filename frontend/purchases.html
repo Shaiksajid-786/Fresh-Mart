@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchases | Fresh Mart Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appShell" class="fm-app-shell" data-active-page="purchases" data-page-title="Purchases">
+    <main id="appMainContent" class="fm-main-content">
+      <!-- 1. Purchase Dashboard KPIs (5 Cards) -->
+      <section aria-label="Purchase Dashboard Metrics" class="mb-4">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-3">
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Purchases</div>
+                  <div id="purKpiTotal" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">All purchase orders</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                  <i data-lucide="shopping-bag" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Total Purchase Amount</div>
+                  <div id="purKpiAmount" class="fm-kpi-value fm-tabular-nums" style="font-size: 1.28rem;">₹0.00</div>
+                  <div class="fm-kpi-meta">Active &amp; received POs</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--teal" aria-hidden="true">
+                  <i data-lucide="indian-rupee" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Pending Purchases</div>
+                  <div id="purKpiPending" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Awaiting delivery</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--amber" aria-hidden="true">
+                  <i data-lucide="clock" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">Completed Purchases</div>
+                  <div id="purKpiCompleted" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div class="fm-kpi-meta">Received in store</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--lime" aria-hidden="true">
+                  <i data-lucide="check-circle-2" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="fm-kpi-card">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="fm-kpi-label">This Month</div>
+                  <div id="purKpiMonth" class="fm-kpi-value fm-tabular-nums">0</div>
+                  <div id="purKpiMonthMeta" class="fm-kpi-meta fm-tabular-nums">₹0.00</div>
+                </div>
+                <span class="fm-kpi-icon fm-kpi-icon--green" aria-hidden="true">
+                  <i data-lucide="calendar-days" class="fm-icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Header & Create CTA -->
+      <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+        <div>
+          <h2 class="h5 fw-bold text-white mb-0">Purchase Orders</h2>
+          <p class="small text-muted mb-0">Create supplier purchase orders, inspect line items, and update payment/receipt statuses.</p>
+        </div>
+        <button id="openCreatePurchaseBtn" type="button" class="btn btn-fm-primary btn-sm d-inline-flex align-items-center gap-1">
+          <i data-lucide="plus" class="fm-icon" aria-hidden="true"></i>
+          <span>Create Purchase</span>
+        </button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="fm-card mb-3">
+        <div class="p-3">
+          <search>
+            <div class="row g-2 align-items-end">
+              <div class="col-md-4 col-xl-3">
+                <label for="purSearchInput" class="form-label small fw-semibold mb-1">Search Purchase Orders</label>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">
+                    <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                  </span>
+                  <input
+                    id="purSearchInput"
+                    type="search"
+                    class="form-control"
+                    placeholder="PO number, supplier, notes..."
+                  >
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4 col-xl-2">
+                <label for="purSupplierFilter" class="form-label small fw-semibold mb-1">Supplier</label>
+                <select id="purSupplierFilter" class="form-select form-select-sm">
+                  <option value="">All Suppliers</option>
+                </select>
+              </div>
+
+              <div class="col-sm-6 col-md-4 col-xl-2">
+                <label for="purDateFilter" class="form-label small fw-semibold mb-1">Purchase Date</label>
+                <input id="purDateFilter" type="date" class="form-control form-control-sm">
+              </div>
+
+              <div class="col-sm-4 col-md-4 col-xl-2">
+                <label for="purPayStatusFilter" class="form-label small fw-semibold mb-1">Payment Status</label>
+                <select id="purPayStatusFilter" class="form-select form-select-sm">
+                  <option value="">All Payment</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Partial">Partial</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+
+              <div class="col-sm-4 col-md-4 col-xl-1">
+                <label for="purStatusFilter" class="form-label small fw-semibold mb-1">Status</label>
+                <select id="purStatusFilter" class="form-select form-select-sm">
+                  <option value="">All</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Received">Received</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <div class="col-sm-4 col-md-4 col-xl-2">
+                <label for="purSortSelect" class="form-label small fw-semibold mb-1">Sort By</label>
+                <select id="purSortSelect" class="form-select form-select-sm">
+                  <option value="date_desc">Date (Newest)</option>
+                  <option value="date_asc">Date (Oldest)</option>
+                  <option value="amount_desc">Amount (High–Low)</option>
+                  <option value="amount_asc">Amount (Low–High)</option>
+                </select>
+              </div>
+            </div>
+          </search>
+        </div>
+      </div>
+
+      <!-- Purchase Orders Table -->
+      <div class="fm-card">
+        <div class="fm-card-header">
+          <div>
+            <h3 class="fm-card-title">Purchase Order Register</h3>
+            <div id="purTableMeta" class="small text-muted">Loading purchases...</div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <label for="purPageSizeSelect" class="small text-muted mb-0">Rows:</label>
+            <select id="purPageSizeSelect" class="form-select form-select-sm" style="width: 74px;">
+              <option value="6" selected>6</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+            </select>
+            <button id="purResetFiltersBtn" type="button" class="btn btn-link btn-sm fm-link-emerald text-decoration-none p-0 ms-1">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table fm-table mb-0">
+            <thead>
+              <tr>
+                <th>Invoice / PO #</th>
+                <th>Supplier</th>
+                <th>Purchase Date</th>
+                <th>Notes</th>
+                <th class="text-end">Total Amount</th>
+                <th>Payment Status</th>
+                <th>Purchase Status</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="purTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="purPaginationBar" class="p-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span id="purPageSummary" class="small text-muted">Page 1 of 1</span>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Purchase pagination">
+            <button id="purPrevPageBtn" type="button" class="btn btn-outline-secondary">Previous</button>
+            <button id="purNextPageBtn" type="button" class="btn btn-outline-secondary">Next</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Purchase Details Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="purDetailDrawer" aria-labelledby="purDrawerTitle" style="width: min(540px, 100vw);">
+    <div class="offcanvas-header border-bottom">
+      <div>
+        <span id="purDrawerPo" class="badge fm-badge-lime mb-1">PO</span>
+        <h2 class="offcanvas-title h5 fw-bold text-white" id="purDrawerTitle">Purchase Details</h2>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <div class="d-flex gap-2">
+          <span id="purDrawerPayStatus"></span>
+          <span id="purDrawerStatus"></span>
+        </div>
+        <span id="purDrawerDates" class="small text-muted fm-tabular-nums"></span>
+      </div>
+
+      <!-- Supplier Information -->
+      <div class="fm-detail-box mb-3">
+        <div class="small fw-bold text-white mb-1">Supplier Information</div>
+        <div id="purDrawerSupplier" class="small"></div>
+      </div>
+
+      <!-- Purchased Product List -->
+      <h3 class="h6 fw-bold text-white mb-2">Purchased Items</h3>
+      <div class="table-responsive fm-detail-box p-0 overflow-hidden mb-3">
+        <table class="table table-sm fm-table mb-0">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th class="text-center">Qty</th>
+              <th class="text-end">Unit Cost</th>
+              <th class="text-end">Line Total</th>
+            </tr>
+          </thead>
+          <tbody id="purDrawerItemsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Financial Summary -->
+      <div class="fm-pos-billing-summary small mb-3">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="text-muted">Subtotal</span>
+          <span id="purDrawerSubtotal" class="fw-semibold fm-tabular-nums text-white">₹0.00</span>
+        </div>
+        <div class="d-flex justify-content-between mb-1">
+          <span class="text-muted">Tax</span>
+          <span id="purDrawerTax" class="fw-semibold fm-tabular-nums text-white">₹0.00</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Discount</span>
+          <span id="purDrawerDiscount" class="fw-semibold fm-tabular-nums" style="color: var(--fm-harvest-400);">-₹0.00</span>
+        </div>
+        <div class="d-flex justify-content-between border-top pt-2 fw-bold fs-6 text-white">
+          <span>Grand Total</span>
+          <span id="purDrawerTotal" class="fm-tabular-nums text-success">₹0.00</span>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="fm-detail-box mb-3 small">
+        <strong class="text-white">Notes:</strong>
+        <span id="purDrawerNotes" class="text-muted">—</span>
+      </div>
+
+      <!-- Update Payment & Purchase Status (PATCH /update-status/<id>/) -->
+      <div id="purDrawerStatusPanel" class="fm-detail-box mb-3 small">
+        <h3 class="h6 fw-bold text-white mb-2">Update Status</h3>
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label for="purDrawerPaySelect" class="form-label small fw-semibold mb-1">Payment Status</label>
+            <select id="purDrawerPaySelect" class="form-select form-select-sm">
+              <option value="Pending">Pending</option>
+              <option value="Partial">Partial</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="purDrawerStatusSelect" class="form-label small fw-semibold mb-1">Purchase Status</label>
+            <select id="purDrawerStatusSelect" class="form-select form-select-sm">
+              <option value="Pending">Pending</option>
+              <option value="Received">Received</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="text-muted mb-2" style="font-size: 0.74rem;">
+          Note: Setting status to Received marks the PO received without automatically creating inventory batches.
+        </div>
+        <button id="purDrawerSaveStatusBtn" type="button" class="btn btn-fm-primary btn-sm w-100">
+          Update Payment &amp; Purchase Status
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Purchase Modal -->
+  <div class="modal fade" id="purFormModal" tabindex="-1" aria-labelledby="purFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold text-white" id="purFormModalLabel">Create Purchase Order</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="purForm" novalidate>
+          <div class="modal-body p-4">
+            <div id="purFormError" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
+            <div id="purPartialBanner" class="alert alert-warning py-2 px-3 small d-none mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
+              <span id="purPartialText"></span>
+              <button id="purInspectPartialBtn" type="button" class="btn btn-fm-outline btn-sm">Inspect Partial PO</button>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-5">
+                <label for="pfSupplier" class="form-label small fw-semibold mb-1">Supplier <span class="text-danger">*</span></label>
+                <select id="pfSupplier" class="form-select" required></select>
+              </div>
+              <div class="col-md-4">
+                <label for="pfPoNumber" class="form-label small fw-semibold mb-1">Invoice / PO Number <span class="text-danger">*</span></label>
+                <input id="pfPoNumber" type="text" class="form-control" placeholder="INV-2026-092" required>
+              </div>
+              <div class="col-md-3">
+                <label for="pfPurchaseDate" class="form-label small fw-semibold mb-1">Purchase Date <span class="text-danger">*</span></label>
+                <input id="pfPurchaseDate" type="date" class="form-control" required>
+              </div>
+            </div>
+
+            <!-- Multi-Product Line Items -->
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h3 class="h6 fw-bold text-white mb-0">Purchase Items</h3>
+              <button id="pfAddItemBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+                <i data-lucide="plus" class="fm-icon" aria-hidden="true"></i>
+                <span>Add Product</span>
+              </button>
+            </div>
+
+            <div class="table-responsive fm-detail-box p-0 overflow-hidden mb-3">
+              <table class="table table-sm fm-table mb-0">
+                <thead>
+                  <tr>
+                    <th style="min-width: 220px;">Product</th>
+                    <th style="width: 110px;">Quantity</th>
+                    <th style="width: 140px;">Cost / Unit (₹)</th>
+                    <th class="text-end" style="width: 130px;">Line Total</th>
+                    <th class="text-end" style="width: 60px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="pfItemsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="row g-3 align-items-start">
+              <div class="col-lg-7">
+                <div class="row g-2 mb-2">
+                  <div class="col-sm-6">
+                    <label for="pfPayStatus" class="form-label small fw-semibold mb-1">Payment Status</label>
+                    <select id="pfPayStatus" class="form-select form-select-sm">
+                      <option value="Pending">Pending</option>
+                      <option value="Partial">Partial</option>
+                      <option value="Paid">Paid</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="pfPurchaseStatus" class="form-label small fw-semibold mb-1">Purchase Status</label>
+                    <select id="pfPurchaseStatus" class="form-select form-select-sm">
+                      <option value="Pending">Pending</option>
+                      <option value="Received">Received</option>
+                      <option value="Cancelled">Cancelled</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="pfNotes" class="form-label small fw-semibold mb-1">Notes</label>
+                  <textarea id="pfNotes" class="form-control form-control-sm" rows="2" placeholder="Delivery instructions, invoice reference, or notes..."></textarea>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="fm-pos-billing-summary small">
+                  <div class="row g-2 mb-2">
+                    <div class="col-6">
+                      <label for="pfTaxRate" class="form-label small fw-semibold mb-1">Tax (%)</label>
+                      <input id="pfTaxRate" type="number" class="form-control form-control-sm fm-tabular-nums" min="0" step="0.01" value="5.00">
+                    </div>
+                    <div class="col-6">
+                      <label for="pfDiscount" class="form-label small fw-semibold mb-1">Discount (₹)</label>
+                      <input id="pfDiscount" type="number" class="form-control form-control-sm fm-tabular-nums" min="0" step="0.01" value="0.00">
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-between mb-1">
+                    <span class="text-muted">Subtotal</span>
+                    <span id="pfSubtotalVal" class="fw-semibold fm-tabular-nums text-white">₹0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-1">
+                    <span class="text-muted">Tax</span>
+                    <span id="pfTaxVal" class="fw-semibold fm-tabular-nums text-white">₹0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Discount</span>
+                    <span id="pfDiscountVal" class="fw-semibold fm-tabular-nums" style="color: var(--fm-harvest-400);">-₹0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between border-top pt-2 fw-bold fs-6 text-white">
+                    <span>Grand Total</span>
+                    <span id="pfGrandTotalVal" class="fm-tabular-nums text-success">₹0.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button id="purFormSaveBtn" type="submit" class="btn btn-fm-primary">Save Purchase Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/purchases.js"></script>
+</body>
+</html>
