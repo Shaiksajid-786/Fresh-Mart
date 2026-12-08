@@ -308,7 +308,6 @@
       const ids = [
         "prodSearchInput",
         "posSearchInput",
-        "orderSearchInput",
         "supSearchInput",
         "custSearchInput",
         "ordSearchInput",
