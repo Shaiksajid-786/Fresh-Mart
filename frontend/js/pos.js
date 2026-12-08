@@ -32,6 +32,8 @@
     cart: [],
 
     searchQuery: "",
+    selectedProductId: null,
+    activeSuggestionIndex: -1,
     categoryId: "",
     inStockOnly: true,
     page: 1,
@@ -96,12 +98,142 @@
         const stock = getKnownStock(p.productId);
         if (stock !== null && stock <= 0) return false;
       }
+      if (state.selectedProductId !== null && p.productId !== Number(state.selectedProductId)) {
+        return false;
+      }
       if (q) {
         const hay = `${p.productName} ${p.sku} ${p.brand}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+  }
+
+  function hideSearchSuggestions() {
+    const container = document.getElementById("posSearchSuggestions");
+    const searchInput = document.getElementById("posSearchInput");
+    if (container) {
+      container.innerHTML = "";
+      container.classList.add("d-none");
+    }
+    if (searchInput) {
+      searchInput.setAttribute("aria-expanded", "false");
+      searchInput.removeAttribute("aria-activedescendant");
+    }
+    state.activeSuggestionIndex = -1;
+  }
+
+  function getSearchSuggestions(query) {
+    const q = query.trim().toLowerCase();
+    if (q.length < 2) return [];
+
+    return state.products
+      .filter((product) => {
+        if (!product.isActive) return false;
+
+        if (
+          state.categoryId &&
+          Number(product.categoryId) !== Number(state.categoryId)
+        ) {
+          return false;
+        }
+
+        if (state.hasInventoryAccess && state.inStockOnly) {
+          const stock = getKnownStock(product.productId);
+          if (stock !== null && stock <= 0) return false;
+        }
+
+        const searchableText =
+          `${product.productName} ${product.sku} ${product.brand}`.toLowerCase();
+
+        return searchableText.includes(q);
+      })
+      .slice(0, 8);
+  }
+
+  function renderSearchSuggestions() {
+    const container = document.getElementById("posSearchSuggestions");
+    const searchInput = document.getElementById("posSearchInput");
+    if (!container || !searchInput) return;
+
+    const suggestions = getSearchSuggestions(state.searchQuery);
+
+    if (suggestions.length === 0) {
+      hideSearchSuggestions();
+      return;
+    }
+
+    state.activeSuggestionIndex = -1;
+    container.innerHTML = suggestions
+      .map(
+        (product) => `
+          <button
+            type="button"
+            class="list-group-item list-group-item-action text-start"
+            id="posSearchSuggestion-${product.productId}"
+            role="option"
+            aria-selected="false"
+            data-suggestion-product-id="${product.productId}"
+          >
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <div>
+                <div class="fw-semibold">${escapeHtml(product.productName)}</div>
+                <small class="text-muted">
+                  ${escapeHtml(product.brand || "No brand")}
+                  ${product.sku ? ` · ${escapeHtml(product.sku)}` : ""}
+                </small>
+              </div>
+              <span class="fw-semibold text-success">
+                ${escapeHtml(formatCurrency(product.sellingPrice))}
+              </span>
+            </div>
+          </button>
+        `
+      )
+      .join("");
+
+    container.classList.remove("d-none");
+    searchInput.setAttribute("aria-expanded", "true");
+  }
+
+  function setActiveSearchSuggestion(nextIndex) {
+    const container = document.getElementById("posSearchSuggestions");
+    const searchInput = document.getElementById("posSearchInput");
+    if (!container || !searchInput || container.classList.contains("d-none")) return;
+
+    const options = Array.from(
+      container.querySelectorAll("[data-suggestion-product-id]")
+    );
+    if (options.length === 0) return;
+
+    state.activeSuggestionIndex =
+      (nextIndex + options.length) % options.length;
+
+    options.forEach((option, index) => {
+      const isActive = index === state.activeSuggestionIndex;
+      option.classList.toggle("active", isActive);
+      option.setAttribute("aria-selected", String(isActive));
+    });
+
+    const activeOption = options[state.activeSuggestionIndex];
+    searchInput.setAttribute("aria-activedescendant", activeOption.id);
+    activeOption.scrollIntoView({ block: "nearest" });
+  }
+
+  function selectSearchSuggestion(productId) {
+    const product = state.products.find(
+      (item) => item.productId === Number(productId)
+    );
+    const searchInput = document.getElementById("posSearchInput");
+    if (!product || !searchInput) return;
+
+    state.selectedProductId = product.productId;
+    state.searchQuery = product.productName;
+    state.page = 1;
+    searchInput.value = product.productName;
+
+    hideSearchSuggestions();
+    renderProducts();
   }
 
   function triggerCartFeedback() {
@@ -722,21 +854,82 @@
     const newSaleBtn = document.getElementById("posNewSaleBtn");
 
     if (searchInput) {
+      searchInput.setAttribute("aria-expanded", "false");
+
       searchInput.addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
+        state.selectedProductId = null;
         state.page = 1;
         renderProducts();
+        renderSearchSuggestions();
+      });
+
+      searchInput.addEventListener("keydown", (e) => {
+        const suggestionsOpen = document
+          .getElementById("posSearchSuggestions")
+          ?.classList.contains("d-none") === false;
+
+        if (e.key === "ArrowDown" && suggestionsOpen) {
+          e.preventDefault();
+          setActiveSearchSuggestion(state.activeSuggestionIndex + 1);
+        } else if (e.key === "ArrowUp" && suggestionsOpen) {
+          e.preventDefault();
+          const options = document.querySelectorAll(
+            "#posSearchSuggestions [data-suggestion-product-id]"
+          );
+          const nextIndex =
+            state.activeSuggestionIndex <= 0
+              ? options.length - 1
+              : state.activeSuggestionIndex - 1;
+          setActiveSearchSuggestion(nextIndex);
+        } else if (e.key === "Enter" && suggestionsOpen) {
+          const activeOption = document.querySelector(
+            "#posSearchSuggestions [data-suggestion-product-id].active"
+          );
+          if (activeOption) {
+            e.preventDefault();
+            selectSearchSuggestion(
+              activeOption.getAttribute("data-suggestion-product-id")
+            );
+          }
+        } else if (e.key === "Escape" && suggestionsOpen) {
+          e.preventDefault();
+          hideSearchSuggestions();
+        }
       });
     }
+
+    const suggestionsBox = document.getElementById("posSearchSuggestions");
+    if (suggestionsBox) {
+      suggestionsBox.addEventListener("click", (e) => {
+        const option = e.target.closest("[data-suggestion-product-id]");
+        if (option) {
+          selectSearchSuggestion(
+            option.getAttribute("data-suggestion-product-id")
+          );
+        }
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (
+        !e.target.closest("#posSearchInput") &&
+        !e.target.closest("#posSearchSuggestions")
+      ) {
+        hideSearchSuggestions();
+      }
+    });
 
     if (catButtons) {
       catButtons.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-cat-id]");
         if (!btn) return;
         state.categoryId = btn.getAttribute("data-cat-id") || "";
+        state.selectedProductId = null;
         state.page = 1;
         renderCategoryButtons();
         renderProducts();
+        renderSearchSuggestions();
       });
     }
 
@@ -745,15 +938,18 @@
         state.inStockOnly = e.target.checked;
         state.page = 1;
         renderProducts();
+        renderSearchSuggestions();
       });
     }
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         state.searchQuery = "";
+        state.selectedProductId = null;
         state.categoryId = "";
         state.inStockOnly = true;
         state.page = 1;
+        hideSearchSuggestions();
         if (searchInput) searchInput.value = "";
         if (stockToggle) stockToggle.checked = true;
         renderCategoryButtons();
