@@ -222,16 +222,29 @@ DEFAULT_FROM_EMAIL = (
     or "noreply@freshmart.local"
 )
 
+
+_resend_api_key = os.environ.get("RESEND_API_KEY", "").strip()
+
 _default_email_backend = (
     "django.core.mail.backends.smtp.EmailBackend"
     if (EMAIL_HOST_USER and EMAIL_HOST_PASSWORD)
     else "django.core.mail.backends.console.EmailBackend"
 )
+
 EMAIL_BACKEND = (
     os.environ.get("EMAIL_BACKEND")
     or os.environ.get("DJANGO_EMAIL_BACKEND")
-    or _default_email_backend
+    or (
+        "anymail.backends.resend.EmailBackend"
+        if _resend_api_key
+        else _default_email_backend
+    )
 )
+
+ANYMAIL = {
+    "RESEND_API_KEY": _resend_api_key,
+}
+
 
 # Password reset links expire after 1 hour (3600 seconds) by default
 PASSWORD_RESET_TIMEOUT = int(os.environ.get("DJANGO_PASSWORD_RESET_TIMEOUT", "3600"))
