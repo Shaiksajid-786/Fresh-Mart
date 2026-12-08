@@ -34,21 +34,34 @@
           <div class="fm-card mb-3">
             <div class="p-3">
               <search>
-                <div class="input-group mb-3">
-                  <span class="input-group-text">
-                    <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
-                  </span>
-                  <label for="posSearchInput" class="visually-hidden">Search products by name, SKU, or brand</label>
-                  <input
-                    id="posSearchInput"
-                    type="search"
-                    class="form-control"
-                    placeholder="Search groceries by name, SKU, or brand..."
-                  >
-                  <button id="posResetFiltersBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
-                    <i data-lucide="rotate-ccw" class="fm-icon" aria-hidden="true"></i>
-                    <span class="d-none d-sm-inline">Reset</span>
-                  </button>
+                <div class="position-relative mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i data-lucide="search" class="fm-icon text-muted" aria-hidden="true"></i>
+                    </span>
+                    <label for="posSearchInput" class="visually-hidden">
+                      Search products by name, SKU, or brand
+                    </label>
+                    <input
+                      id="posSearchInput"
+                      type="search"
+                      class="form-control"
+                      placeholder="Search groceries by name, SKU, or brand..."
+                      autocomplete="off"
+                      aria-autocomplete="list"
+                      aria-controls="posSearchSuggestions"
+                    >
+                    <button id="posResetFiltersBtn" type="button" class="btn btn-fm-outline btn-sm d-inline-flex align-items-center gap-1">
+                      <i data-lucide="rotate-ccw" class="fm-icon" aria-hidden="true"></i>
+                      <span class="d-none d-sm-inline">Reset</span>
+                    </button>
+                  </div>
+                  <div
+                    id="posSearchSuggestions"
+                    class="list-group position-absolute top-100 start-0 w-100 shadow d-none"
+                    style="z-index: 1050; max-height: 280px; overflow-y: auto;"
+                    role="listbox"
+                  ></div>
                 </div>
               </search>
 
